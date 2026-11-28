@@ -12,9 +12,14 @@ export default function FeaturedCreditsSection() {
 
   return (
     <section id="featured-credits" className="mb-14">
-      <h2 className="mb-1.5 font-sans text-[19px] font-medium tracking-[-0.02em] text-foreground sm:text-[20px]">
-        {copy.about.featuredCredits}
-      </h2>
+      <div className="mb-1.5 flex items-baseline gap-3">
+        <h2 className="font-sans text-[19px] font-medium tracking-[-0.02em] text-foreground sm:text-[20px]">
+          {copy.about.featuredCredits}
+        </h2>
+        <span className="font-hand text-[18px] leading-none text-[#B8522A]">
+          {locale === "vi" ? "tựa game đã phát hành" : "shipped titles"}
+        </span>
+      </div>
       <p className="mb-6 max-w-2xl text-[13.5px] leading-6 text-muted-foreground">
         {copy.about.featuredCreditsBody}
       </p>
@@ -22,9 +27,14 @@ export default function FeaturedCreditsSection() {
       <div className="surface-card mb-8 overflow-hidden rounded-xl p-5 sm:p-6">
         <div className="grid gap-6 lg:grid-cols-[1fr_280px] lg:items-center">
           <div>
-            <p className="font-sans text-[12.5px] text-muted-foreground">
-              MobyGames · ID 1553845
-            </p>
+            <div className="flex items-center justify-between gap-3">
+              <p className="font-sans text-[12.5px] text-muted-foreground">
+                MobyGames · ID 1553845
+              </p>
+              <span className="inline-block rotate-[-4deg] rounded-full border border-dashed border-[#C85324]/60 px-2.5 py-0.5 font-hand text-[15px] leading-none text-[#B8522A]">
+                Verified
+              </span>
+            </div>
 
             <h3 className="mt-1.5 font-sans text-[17px] font-medium tracking-[-0.01em] text-foreground">
               Tran Minh Sang · Game credits

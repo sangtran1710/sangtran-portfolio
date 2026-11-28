@@ -25,7 +25,7 @@ Right beside the falling sheet, the shallow channel uses a separate long mesh an
 
 ## Mesh and vertex masks
 
-The **Fall** mesh spans three continuous zones—the shallow approach leading to the lip, the curved rollover, and the vertical falling sheet—so flow UVs stay uninterrupted across the bend. In Houdini, I authored vertex color attributes directly on the geometry to drive shader behavior per region:
+The **Fall** mesh spans three continuous zones (the shallow approach leading to the lip, the curved rollover, and the vertical falling sheet), so flow UVs stay uninterrupted across the bend. In Houdini, I authored vertex color attributes directly on the geometry to drive shader behavior per region:
 
 - **R = Edge** (border fade and containment)
 - **G = Foam** (localized foam intensity)
@@ -46,9 +46,9 @@ Both materials rely on packed 1024 × 2048 procedural textures authored in Houdi
 
 The **Channel Crest Relief** graph packs three scalar maps into RGB:
 
-- **R = Wave height** — drives surface displacement along the shallow flow.
-- **G = Crest foam** — primary foam mask concentrated around wave peaks.
-- **B = Crest foam variation** — secondary foam pattern blended against `G` over time so foam breaks up and evolves within the same crest region rather than sliding as a static decal.
+- **R = Wave height**: drives surface displacement along the shallow flow.
+- **G = Crest foam**: primary foam mask concentrated around wave peaks.
+- **B = Crest foam variation**: secondary foam pattern blended against `G` over time so foam breaks up and evolves within the same crest region rather than sliding as a static decal.
 
 [![Houdini Composite View and COP2 graph for Channel Crest Relief](/assets/blog/waterfall-channel-flow/channel_crest_relief_houdini_view_f020.png)](/assets/blog/waterfall-channel-flow/channel_crest_relief_houdini_view_f020.png)
 
@@ -58,9 +58,9 @@ The **Channel Crest Relief** graph packs three scalar maps into RGB:
 
 The **Fall Whitewater** graph combines fine streaks, foam clusters, and vertical bands before packing them with V-seam wrapping and soft fades on both edges:
 
-- **R = Whitewater coverage** — primary streak and foam opacity across the sheet.
-- **G = Relief** — high-frequency surface detail aligned to the whitewater streaks.
-- **B = Broad displacement** — low-frequency deformation across the falling curtain.
+- **R = Whitewater coverage**: primary streak and foam opacity across the sheet.
+- **G = Relief**: high-frequency surface detail aligned to the whitewater streaks.
+- **B = Broad displacement**: low-frequency deformation across the falling curtain.
 
 [![Fall Whitewater packed RGB and individual R, G, B channel breakdown](/assets/blog/waterfall-channel-flow/fall_whitewater_c_cop.png)](/assets/blog/waterfall-channel-flow/fall_whitewater_c_cop.png)
 

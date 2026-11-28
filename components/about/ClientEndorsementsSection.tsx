@@ -24,13 +24,18 @@ export default function ClientEndorsementsSection() {
 
   return (
     <section id="client-endorsements" className="mb-12">
-      <div className="mb-6">
-        <h2 className="font-sans text-[19px] font-medium tracking-[-0.02em] text-foreground sm:text-[20px]">
-          {copy.about.clientEndorsements}
-        </h2>
-        <p className="mt-1 text-[13.5px] text-muted-foreground">
-          Verified Upwork feedback
-        </p>
+      <div className="mb-6 flex items-baseline justify-between gap-4">
+        <div>
+          <h2 className="font-sans text-[19px] font-medium tracking-[-0.02em] text-foreground sm:text-[20px]">
+            {copy.about.clientEndorsements}
+          </h2>
+          <p className="mt-1 text-[13.5px] text-muted-foreground">
+            Verified Upwork feedback
+          </p>
+        </div>
+        <span className="font-hand text-[17px] leading-none text-[#B8522A]">
+          Upwork · 5.0 ★
+        </span>
       </div>
 
       <article className="surface-card rounded-xl p-5 transition-colors duration-200 hover:border-border-hover sm:p-6">
@@ -44,9 +49,17 @@ export default function ClientEndorsementsSection() {
               <span className="tabular-nums text-muted-foreground">{featuredReview.period}</span>
             </div>
 
-            <blockquote className="my-3 max-w-[65ch] text-[14px] leading-relaxed text-muted-foreground italic">
-              &ldquo;{featuredReview.review}&rdquo;
-            </blockquote>
+            <div className="mt-3 flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                className="select-none font-serif text-[34px] leading-[0.8] text-[#B8522A]/80"
+              >
+                &ldquo;
+              </span>
+              <blockquote className="max-w-[65ch] text-[14px] leading-relaxed text-muted-foreground italic">
+                {featuredReview.review}&rdquo;
+              </blockquote>
+            </div>
           </div>
 
           <div className="flex flex-shrink-0 items-center md:self-center">

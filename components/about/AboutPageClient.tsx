@@ -43,8 +43,12 @@ export default function AboutPageClient() {
   ];
 
   return (
-    <div className="min-h-screen bg-background pt-28 text-foreground">
-      <div className="mx-auto max-w-[960px] px-6 pb-12 sm:px-8">
+    <div className="relative min-h-screen overflow-hidden bg-background pt-28 text-foreground">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(rgba(34,30,26,0.12)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_72%_70%_at_50%_35%,#000_25%,transparent_100%)]"
+      />
+      <div className="relative z-10 mx-auto max-w-[960px] px-6 pb-12 sm:px-8">
         <Link
           href="/"
           className="mb-8 inline-flex min-h-11 items-center gap-1.5 text-[13px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
@@ -53,8 +57,8 @@ export default function AboutPageClient() {
           {copy.common.backToHome}
         </Link>
 
-        <div className="grid items-start gap-8 sm:grid-cols-[156px_minmax(0,1fr)] sm:gap-10">
-          <div className="photo-frame w-fit rounded-2xl">
+        <div className="grid items-center gap-8 sm:grid-cols-[156px_minmax(0,1fr)] sm:gap-9 md:grid-cols-[156px_minmax(0,1fr)_168px]">
+          <div className="photo-frame w-fit -rotate-[1.5deg] rounded-2xl transition-transform duration-300 hover:rotate-0">
             <div className="relative h-44 w-36 overflow-hidden rounded-xl bg-section">
               <Image
                 src={about.portraitImage || "/images/Portrait/avatar.webp"}
@@ -66,6 +70,9 @@ export default function AboutPageClient() {
                 sizes="144px"
               />
             </div>
+            <p className="px-1 pt-2 pb-0.5 font-hand text-[16px] leading-tight text-foreground/85">
+              Henry · HCMC
+            </p>
           </div>
 
           <div>
@@ -117,10 +124,28 @@ export default function AboutPageClient() {
               </Link>
             </div>
           </div>
+
+          <div
+            className="photo-frame relative hidden aspect-square w-[168px] rotate-[2deg] justify-self-end overflow-hidden rounded-2xl select-none transition-transform duration-300 hover:rotate-0 md:block"
+            aria-hidden="true"
+          >
+            <div className="relative h-full w-full overflow-hidden rounded-xl bg-[#F1ECE1]">
+              <Image
+                src="/images/craft/about-vfx-desk.jpg"
+                alt=""
+                fill
+                priority
+                sizes="168px"
+                className="object-cover"
+              />
+            </div>
+          </div>
         </div>
       </div>
 
-      <AboutDetails />
+      <div className="relative z-10">
+        <AboutDetails />
+      </div>
     </div>
   );
 }

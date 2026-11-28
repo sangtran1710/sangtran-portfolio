@@ -16,61 +16,82 @@ export default function HeroSection() {
   const showLoopVideo = mounted && !prefersReducedMotion && !prefersSaveData();
 
   return (
-    <section className="bg-background pt-24 pb-10 sm:pt-28 sm:pb-14">
-      <div className="mx-auto max-w-[960px] px-6 sm:px-8">
-        <div className="inline-flex items-center gap-3">
-          <div className="relative h-9 w-9 overflow-hidden rounded-full border border-foreground/15 bg-section">
-            <Image
-              src="/images/Portrait/avatar.webp"
-              alt="Henry Tran"
-              fill
-              priority
-              unoptimized
-              sizes="36px"
-              className="object-cover object-[center_28%]"
-            />
+    <section className="relative overflow-hidden bg-background pt-24 pb-10 sm:pt-28 sm:pb-14">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[380px] bg-[radial-gradient(rgba(34,30,26,0.12)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_72%_70%_at_50%_35%,#000_25%,transparent_100%)]"
+      />
+      <div className="relative z-10 mx-auto max-w-[960px] px-6 sm:px-8">
+        <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_172px] md:items-center md:gap-8">
+          <div>
+            <div className="inline-flex items-center gap-3">
+              <div className="relative h-9 w-9 overflow-hidden rounded-full border border-foreground/15 bg-section">
+                <Image
+                  src="/images/Portrait/avatar.webp"
+                  alt="Henry Tran"
+                  fill
+                  priority
+                  unoptimized
+                  sizes="36px"
+                  className="object-cover object-[center_28%]"
+                />
+              </div>
+              <p className="text-[13.5px] font-medium text-muted-foreground">
+                Hi, I&apos;m Henry · Senior VFX Artist in Ho Chi Minh City
+              </p>
+            </div>
+
+            <h1 className="mt-4 max-w-[24ch] font-sans text-[28px] font-medium leading-[1.2] tracking-[-0.025em] text-foreground sm:text-[38px]">
+              I craft{" "}
+              <span className="relative inline-block">
+                real-time VFX
+                <HandUnderline className="absolute -bottom-1.5 left-0 h-2.5 w-full" />
+              </span>
+              , shaders, and destruction for AAA games.
+            </h1>
+
+            <p className="mt-4 max-w-[58ch] text-[15.5px] leading-[1.68] text-muted-foreground [text-wrap:pretty]">
+              Mostly fire, storms, impacts, and tools that feel great to play. Shipped work across{" "}
+              <span className="font-medium text-foreground">Marvel&apos;s Wolverine</span>,{" "}
+              <span className="font-medium text-foreground">Marvel&apos;s Spider-Man 2</span>,{" "}
+              <span className="font-medium text-foreground">Fortnite</span>, and{" "}
+              <span className="font-medium text-foreground">New World: Aeternum</span>.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-[13.5px]">
+              <Link
+                href="/showreel"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-foreground px-4 font-medium text-background shadow-sm transition-colors hover:bg-foreground/90"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                <span>Watch showreel</span>
+                <span className="tabular-nums text-background/65">0:41</span>
+              </Link>
+              <Link
+                href="/about"
+                className="surface-card inline-flex h-10 items-center justify-center rounded-lg px-4 font-medium text-foreground transition-colors hover:border-border-hover"
+              >
+                About &amp; résumé
+              </Link>
+              <span className="ml-2 hidden items-center gap-1.5 text-[#B8522A] sm:inline-flex">
+                <span className="font-hand text-[19px] leading-none">a few favorites</span>
+                <HandArrowDown className="h-6 w-6 translate-y-1.5" />
+              </span>
+            </div>
           </div>
-          <p className="text-[13.5px] font-medium text-muted-foreground">
-            Hi, I&apos;m Henry · Senior VFX Artist in Ho Chi Minh City
-          </p>
-        </div>
 
-        <h1 className="mt-4 max-w-[24ch] font-sans text-[28px] font-medium leading-[1.2] tracking-[-0.025em] text-foreground sm:text-[38px]">
-          I craft{" "}
-          <span className="relative inline-block">
-            real-time VFX
-            <HandUnderline className="absolute -bottom-1.5 left-0 h-2.5 w-full" />
-          </span>
-          , shaders, and destruction for AAA games.
-        </h1>
-
-        <p className="mt-4 max-w-[58ch] text-[15.5px] leading-[1.68] text-muted-foreground [text-wrap:pretty]">
-          Mostly fire, storms, impacts, and tools that feel great to play. Shipped work across{" "}
-          <span className="font-medium text-foreground">Marvel&apos;s Wolverine</span>,{" "}
-          <span className="font-medium text-foreground">Marvel&apos;s Spider-Man 2</span>,{" "}
-          <span className="font-medium text-foreground">Fortnite</span>, and{" "}
-          <span className="font-medium text-foreground">New World: Aeternum</span>.
-        </p>
-
-        <div className="mt-6 flex flex-wrap items-center gap-3 text-[13.5px]">
-          <Link
-            href="/showreel"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-foreground px-4 font-medium text-background shadow-sm transition-colors hover:bg-foreground/90"
-          >
-            <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-            <span>Watch showreel</span>
-            <span className="tabular-nums text-background/65">0:41</span>
-          </Link>
-          <Link
-            href="/about"
-            className="surface-card inline-flex h-10 items-center justify-center rounded-lg px-4 font-medium text-foreground transition-colors hover:border-border-hover"
-          >
-            About &amp; résumé
-          </Link>
-          <span className="ml-2 hidden items-center gap-1.5 text-[#B8522A] sm:inline-flex">
-            <span className="font-hand text-[19px] leading-none">a few favorites</span>
-            <HandArrowDown className="h-6 w-6 translate-y-1.5" />
-          </span>
+          <div className="photo-frame relative hidden aspect-square w-[172px] rotate-[2deg] justify-self-end overflow-hidden rounded-2xl select-none transition-transform duration-300 hover:rotate-0 md:block" aria-hidden="true">
+            <div className="relative h-full w-full overflow-hidden rounded-xl bg-[#F1ECE1]">
+              <Image
+                src="/images/craft/hero-vfx-doodle.jpg"
+                alt=""
+                fill
+                priority
+                sizes="172px"
+                className="object-cover"
+              />
+            </div>
+          </div>
         </div>
 
         <Link
