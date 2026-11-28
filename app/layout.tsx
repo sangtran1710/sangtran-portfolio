@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Roboto_Mono } from "next/font/google";
+import { Inter, Roboto_Mono, Caveat } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -19,6 +19,13 @@ const inter = Inter({
 const mono = Roboto_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-hand",
   display: "swap",
 });
 
@@ -54,7 +61,7 @@ export const metadata: Metadata = {
         url: "/images/og-main.jpg",
         width: 1200,
         height: 630,
-        alt: "Henry Tran — Senior VFX Artist Portfolio",
+        alt: "Henry Tran · Senior VFX Artist Portfolio",
       },
     ],
   },
@@ -72,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable} dark`}>
+    <html lang="en" className={`${inter.variable} ${mono.variable} ${caveat.variable}`}>
       <body className="flex min-h-screen flex-col font-sans bg-background text-foreground antialiased selection:bg-primary/30">
         <LanguageProvider>
           <SkipToContentLink />

@@ -1,15 +1,7 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useSpring,
-  useReducedMotion,
-} from "framer-motion";
 import {
   Github,
   Linkedin,
@@ -39,8 +31,6 @@ const BehanceIcon = () => (
 );
 
 export default function AboutPageClient() {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
   const { locale, copy } = useLanguage();
   const about = getLocalizedAbout(locale);
   const site = getLocalizedSite(locale);
@@ -52,99 +42,79 @@ export default function AboutPageClient() {
     { href: `mailto:${site.email}`, icon: Mail, label: site.email },
   ];
 
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-
-  const avatarY = useSpring(
-    useTransform(scrollYProgress, [0, 1], [0, -40]),
-    { stiffness: 100, damping: 30 }
-  );
-
   return (
-    <div className="min-h-screen bg-background pt-32 text-white">
-      <div ref={heroRef} className="relative overflow-hidden pb-16">
-        <div className="relative z-10 mx-auto max-w-6xl px-6">
-          <Link
-            href="/"
-            className="mb-8 inline-flex items-center gap-1.5 text-[13px] text-muted-foreground underline-offset-4 hover:text-white hover:underline"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {copy.common.backToHome}
-          </Link>
+    <div className="min-h-screen bg-background pt-28 text-foreground">
+      <div className="mx-auto max-w-[960px] px-6 pb-12 sm:px-8">
+        <Link
+          href="/"
+          className="mb-8 inline-flex min-h-11 items-center gap-1.5 text-[13px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          {copy.common.backToHome}
+        </Link>
 
-          <div className="grid items-start gap-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14">
-            <motion.div
-              className="relative mx-auto lg:mx-0 will-change-transform"
-              style={!prefersReducedMotion ? { y: avatarY } : undefined}
-            >
-              <div className="relative h-64 w-64 overflow-hidden rounded-xl border border-white/10 bg-section sm:h-72 sm:w-72 lg:h-80 lg:w-75">
-                <Image
-                  src={about.portraitImage || "/images/Portrait/avatar.webp"}
-                  alt="Henry Tran"
-                  fill
-                  unoptimized
-                  priority
-                  className="object-cover object-[center_38%] brightness-[0.92] contrast-[1.04] saturate-[0.94]"
-                  sizes="(max-width: 640px) 256px, (max-width: 1024px) 288px, 300px"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-background/20"
-                />
-              </div>
-            </motion.div>
+        <div className="grid items-start gap-8 sm:grid-cols-[156px_minmax(0,1fr)] sm:gap-10">
+          <div className="photo-frame w-fit rounded-2xl">
+            <div className="relative h-44 w-36 overflow-hidden rounded-xl bg-section">
+              <Image
+                src={about.portraitImage || "/images/Portrait/avatar.webp"}
+                alt="Henry Tran"
+                fill
+                unoptimized
+                priority
+                className="object-cover object-[center_38%]"
+                sizes="144px"
+              />
+            </div>
+          </div>
 
-            <div>
-              <h1 className="mb-4 font-sans text-4xl font-normal tracking-tight text-white sm:text-7xl">
-                Henry Tran
-              </h1>
-              <p className="mb-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-xl">
-                {copy.about.shortBio}
-              </p>
+          <div>
+            <h1 className="font-sans text-[28px] font-medium tracking-[-0.025em] text-foreground sm:text-[36px]">
+              Henry Tran
+            </h1>
+            <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+              {copy.about.shortBio}
+            </p>
 
-              <div className="mb-8 flex flex-wrap items-center gap-4 text-[13px] text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {about.location}
-                </span>
-                <span className="hidden sm:inline-block h-3.5 w-px bg-border" />
-                <div className="flex items-center gap-4">
-                  {socialLinks.map(({ href, icon: Icon, label, custom }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target={href.startsWith("mailto") ? undefined : "_blank"}
-                      rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                      className="text-muted-foreground transition-colors hover:text-white"
-                      aria-label={label}
-                      title={label}
-                    >
-                      {custom ? <BehanceIcon /> : <Icon className="h-4 w-4" />}
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-6">
-                <Button
-                  asChild
-                  size="lg"
-                  className="gap-2 rounded-md border-0 bg-primary font-medium text-background hover:bg-primary-hover"
-                >
-                  <a href={SOCIALS.resume} target="_blank" rel="noopener noreferrer">
-                    {copy.about.downloadResume}
-                    <Download className="h-4 w-4" />
+            <div className="mt-5 flex flex-wrap items-center gap-4 text-[13px] text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5" />
+                {about.location}
+              </span>
+              <span className="hidden h-3.5 w-px bg-border sm:inline-block" />
+              <div className="flex items-center gap-4">
+                {socialLinks.map(({ href, icon: Icon, label, custom }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith("mailto") ? undefined : "_blank"}
+                    rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                    className="text-muted-foreground transition-colors hover:text-foreground"
+                    aria-label={label}
+                    title={label}
+                  >
+                    {custom ? <BehanceIcon /> : <Icon className="h-4 w-4" />}
                   </a>
-                </Button>
-                <Link
-                  href="/portfolio"
-                  className="text-base text-white underline-offset-4 hover:underline"
-                >
-                  {copy.about.viewPortfolio} →
-                </Link>
+                ))}
               </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-5">
+              <Button
+                asChild
+                className="h-10 gap-2 rounded-md border-0 bg-foreground px-4 text-[13.5px] font-medium text-background hover:bg-foreground/85"
+              >
+                <a href={SOCIALS.resume} target="_blank" rel="noopener noreferrer">
+                  {copy.about.downloadResume}
+                  <Download className="h-4 w-4" />
+                </a>
+              </Button>
+              <Link
+                href="/portfolio"
+                className="inline-flex min-h-10 items-center text-[13.5px] text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground/70"
+              >
+                {copy.about.viewPortfolio} →
+              </Link>
             </div>
           </div>
         </div>

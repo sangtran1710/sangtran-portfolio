@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: "/showreel",
   },
   openGraph: {
-    title: "VFX Showreel | Henry Tran — Senior VFX Artist",
+    title: "VFX Showreel | Henry Tran · Senior VFX Artist",
     description:
       "Henry Tran's VFX Showreel featuring AAA gameplay effects, in-engine cinematics, and procedural shaders across Marvel's Wolverine, Spider-Man 2, Fortnite, and New World.",
     url: "/showreel",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "VFX Showreel | Henry Tran — Senior VFX Artist",
+    title: "VFX Showreel | Henry Tran · Senior VFX Artist",
     description:
       "Henry Tran's VFX Showreel featuring AAA gameplay effects, in-engine cinematics, and procedural shaders across Marvel's Wolverine, Spider-Man 2, Fortnite, and New World.",
     images: ["/images/og-showreel.jpg"],

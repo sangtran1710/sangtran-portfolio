@@ -20,6 +20,10 @@ const config: Config = {
   				'system-ui',
   				'sans-serif'
   			],
+  			hand: [
+  				'var(--font-hand)',
+  				'cursive'
+  			],
   			mono: [
   				'var(--font-mono)',
   				'monospace'

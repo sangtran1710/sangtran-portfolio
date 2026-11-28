@@ -11,66 +11,61 @@ export default function FeaturedCreditsSection() {
   if (!credits.length) return null;
 
   return (
-    <section id="featured-credits" className="mb-20">
-      <h2 className="mb-2 font-sans text-2xl font-normal tracking-tight text-white sm:text-3xl">
+    <section id="featured-credits" className="mb-14">
+      <h2 className="mb-1.5 font-sans text-[19px] font-medium tracking-[-0.02em] text-foreground sm:text-[20px]">
         {copy.about.featuredCredits}
       </h2>
-      <p className="mb-6 max-w-2xl text-sm leading-6 text-muted-foreground">
+      <p className="mb-6 max-w-2xl text-[13.5px] leading-6 text-muted-foreground">
         {copy.about.featuredCreditsBody}
       </p>
 
-      {/* Official MobyGames Verified Profile Card */}
-      <div className="mb-10 overflow-hidden rounded-xl border border-border bg-section p-6 sm:p-8">
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:items-center">
+      <div className="surface-card mb-8 overflow-hidden rounded-xl p-5 sm:p-6">
+        <div className="grid gap-6 lg:grid-cols-[1fr_280px] lg:items-center">
           <div>
-            <p className="font-sans text-[13px] text-muted-foreground">
+            <p className="font-sans text-[12.5px] text-muted-foreground">
               MobyGames · ID 1553845
             </p>
 
-            <h3 className="mt-2 font-sans text-2xl font-normal tracking-tight text-white sm:text-3xl">
+            <h3 className="mt-1.5 font-sans text-[17px] font-medium tracking-[-0.01em] text-foreground">
               Tran Minh Sang · Game credits
             </h3>
 
-            <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-1.5 max-w-[60ch] text-[13.5px] leading-relaxed text-muted-foreground">
               {locale === "vi"
                 ? "Chứng thực hồ sơ nhà phát triển trên cơ sở dữ liệu game MobyGames quốc tế với 2 tựa game AAA từ Insomniac Games & PlayStation Studios."
                 : "Find my game credits on MobyGames under Tran Minh Sang."}
             </p>
 
-            <ul className="mt-4 divide-y divide-border/50 border-y border-border/50 text-xs sm:text-sm text-foreground">
-              <li className="flex items-baseline justify-between gap-4 py-2.5">
-                <span className="font-medium text-white">Marvel&apos;s Wolverine</span>
-                <span className="text-muted-foreground">Senior VFX Artists · 2026</span>
+            <ul className="mt-4 space-y-2 text-[13px] text-foreground">
+              <li className="flex items-baseline justify-between gap-4 rounded-lg bg-foreground/[0.035] px-3 py-2">
+                <span className="font-medium text-foreground">Marvel&apos;s Wolverine</span>
+                <span className="tabular-nums text-muted-foreground">Senior VFX Artists · 2026</span>
               </li>
-              <li className="flex items-baseline justify-between gap-4 py-2.5">
-                <span className="font-medium text-white">Marvel&apos;s Spider-Man 2</span>
-                <span className="text-muted-foreground">FX Artists · 2023</span>
+              <li className="flex items-baseline justify-between gap-4 rounded-lg bg-foreground/[0.035] px-3 py-2">
+                <span className="font-medium text-foreground">Marvel&apos;s Spider-Man 2</span>
+                <span className="tabular-nums text-muted-foreground">FX Artists · 2023</span>
               </li>
             </ul>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-4">
               <a
                 href="https://www.mobygames.com/person/1553845/tran-minh-sang/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-background px-4 py-2 text-xs sm:text-sm font-medium text-white transition-colors hover:border-primary/60 hover:text-primary"
+                className="inline-flex min-h-10 items-center justify-center rounded-lg border border-foreground/[0.1] bg-foreground/[0.04] px-4 py-2 text-[13px] font-medium text-foreground transition-colors hover:border-border-hover hover:bg-foreground/[0.08]"
               >
                 <span>{locale === "vi" ? "Mở hồ sơ trên MobyGames" : "View MobyGames profile"}</span>
               </a>
             </div>
           </div>
 
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border/80 bg-background">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border bg-card">
             <Image
               src="/images/achivements/mobygames-profile.webp"
-              alt="MobyGames Verified Profile — Tran Minh Sang"
+              alt="MobyGames Verified Profile · Tran Minh Sang"
               fill
-              className="object-cover object-top brightness-[0.82] contrast-[1.04] saturate-[0.9]"
-              sizes="(max-width: 1024px) 100vw, 320px"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-background/20 ring-1 ring-inset ring-white/10"
+              className="object-cover object-top"
+              sizes="(max-width: 1024px) 100vw, 280px"
             />
           </div>
         </div>
@@ -79,25 +74,25 @@ export default function FeaturedCreditsSection() {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {credits.map((item, index) => (
           <div key={`${item.image}-${index}`}>
-            <article className="overflow-hidden rounded-xl border border-border/70 bg-section">
-              <div className="relative aspect-[3/4] border-b border-border/70 bg-background">
+            <article className="surface-card overflow-hidden rounded-xl p-2.5">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-lg border border-foreground/10 bg-[#161514]">
                 <Image
                   src={item.image}
                   alt={item.title ?? "Credit"}
                   fill
-                  className="object-contain brightness-[0.93]"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-contain"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 310px"
                 />
               </div>
               {(item.title || item.subtitle) && (
-                <div className="p-4">
+                <div className="px-1 pt-3 pb-1">
                   {item.title && (
-                    <p className="text-sm font-medium text-white">
+                    <p className="text-[14px] font-medium text-foreground">
                       {item.title}
                     </p>
                   )}
                   {item.subtitle && (
-                    <p className="mt-0.5 text-xs text-muted-foreground">
+                    <p className="mt-0.5 text-[12.5px] text-muted-foreground">
                       {item.subtitle}
                     </p>
                   )}

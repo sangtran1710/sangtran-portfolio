@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Play, Sparkles, Layers, Cpu, Flame, Video } from "lucide-react";
+import { ArrowLeft, Play } from "lucide-react";
 import ProjectVideo from "@/components/projects/ProjectVideo";
 import BreakdownMedia from "@/components/projects/BreakdownMedia";
 import { PROJECTS, getProjectByline } from "@/data/portfolio";
@@ -89,10 +89,8 @@ export default function ProjectDetailPage({ params }: Props) {
       ? project.technicalNotes
       : [...(project.constraints || []), ...(project.technicalHighlights || [])].slice(0, 3);
 
-  // Dedicated Behance-style editorial rhythm for Wolverine
   const isWolverineBehance = project.slug === "wolverine" && !!project.evidenceBreakdown;
 
-  // Separate Wolverine items into thematic Behance blocks
   const wolverineItems = project.evidenceBreakdown || [];
   const heroLoopItem = wolverineItems.find((i) => i.title.includes("Helix Engine")) || wolverineItems[0];
   const pyroLoopItem = wolverineItems.find((i) => i.title.includes("Warehouse")) || wolverineItems[1];
@@ -106,38 +104,29 @@ export default function ProjectDetailPage({ params }: Props) {
     (i) => i !== heroLoopItem && i !== pyroLoopItem && i !== creditsItem && !referenceFootageItems.includes(i)
   );
 
-  // =========================================================================
-  // HKIA T2 LED / BEHANCE ART-DIRECTED CINEMATIC CASE STUDY: WOLVERINE
-  // Full-bleed widescreen visuals, frameless media, editorial typography
-  // =========================================================================
-  // =========================================================================
-  // BEHANCE-STYLE CLEAN ARTWORK SHOWCASE: WOLVERINE
-  // Quiet typography, auto-looping visuals, zero AI-filler text, zero clutter
-  // =========================================================================
   if (isWolverineBehance) {
     return (
-      <article className="w-full bg-[#07090D] text-foreground pb-24 pt-20 sm:pt-24">
-        {/* HEADER */}
-        <header className="mx-auto max-w-6xl px-6 pt-10 pb-12 sm:pt-16 sm:pb-16">
-          <div className="flex items-center justify-between mb-8">
+      <article className="w-full bg-background pt-28 pb-20 text-foreground">
+        <header className="mx-auto max-w-[960px] px-6 pb-12 sm:px-8 sm:pb-14">
+          <div className="mb-6 flex items-center justify-between">
             <Link
               href="/portfolio"
-              className="group inline-flex min-h-11 items-center gap-2 text-xs font-sans tracking-normal text-muted-foreground hover:text-white transition-colors"
+              className="group inline-flex min-h-11 items-center gap-2 font-sans text-[13px] text-muted-foreground transition-colors hover:text-foreground"
             >
               <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
               All Work
             </Link>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-sans font-extrabold tracking-tight text-white mb-3">
+          <h1 className="mb-2 font-sans text-[26px] font-medium tracking-[-0.02em] text-foreground sm:text-[34px]">
             {project.title}
           </h1>
 
-          <p className="text-sm sm:text-base text-muted-foreground font-light">
+          <p className="text-[14px] text-muted-foreground">
             {getProjectByline(project)} · {project.duration ?? project.year}
           </p>
 
-          <p className="mt-2 text-[13px] font-sans text-muted-foreground/80">
+          <p className="mt-1.5 font-sans text-[13px] text-muted-foreground/80">
             {[
               ...project.categories.map((cat) => CATEGORY_LABELS[cat] ?? cat),
               project.engine,
@@ -147,19 +136,19 @@ export default function ProjectDetailPage({ params }: Props) {
               .join(" · ")}
           </p>
 
-          <p className="max-w-2xl text-sm sm:text-base text-neutral-300 font-light leading-relaxed mt-6">
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-foreground/85">
             My work on Marvel&apos;s Wolverine spans gameplay and cinematics, from fire and destruction to rain, water, and atmosphere.
             Alongside creating the effects, I worked through the technical challenges of bringing them into the game.
             This selection offers a glimpse of that broader contribution.
           </p>
 
           {project.mobyGamesUrl && (
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href={project.mobyGamesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-section px-4 py-2 text-xs font-sans font-medium text-white hover:border-primary/60 hover:text-primary transition-colors"
+                className="inline-flex min-h-10 items-center gap-2 rounded-md border border-border bg-section px-4 py-2 font-sans text-[13px] font-medium text-foreground transition-colors hover:border-border-hover hover:text-foreground"
               >
                 <span>Verified Game Credit on MobyGames</span>
               </a>
@@ -167,10 +156,9 @@ export default function ProjectDetailPage({ params }: Props) {
           )}
         </header>
 
-        {/* 1. HERO KEY VISUAL (Helix Engine Chamber Activation) */}
         {heroLoopItem && (
-          <section aria-label="Helix Engine VFX" className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-20 sm:mb-28">
-            <div className="overflow-hidden rounded-xl sm:rounded-2xl bg-black">
+          <section aria-label="Helix Engine VFX" className="mx-auto mb-16 max-w-[960px] px-6 sm:mb-20 sm:px-8">
+            <div className="overflow-hidden rounded-lg border border-border bg-black">
               <BreakdownMedia
                 image={heroLoopItem.image}
                 loopVideo={heroLoopItem.loopVideo}
@@ -179,18 +167,17 @@ export default function ProjectDetailPage({ params }: Props) {
                 link={heroLoopItem.link}
               />
             </div>
-            <div className="mt-3 flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="text-sm sm:text-base font-medium text-white/90">
+            <div className="mt-3 flex items-center justify-between border-b border-border/70 pb-3">
+              <h3 className="text-[14.5px] font-medium text-foreground">
                 {heroLoopItem.title}
               </h3>
             </div>
           </section>
         )}
 
-        {/* 2. SIMULATION BREAKDOWN (Trask Warehouse Fireball) */}
         {pyroLoopItem && (
-          <section aria-label="Warehouse Simulation VFX" className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-20 sm:mb-28">
-            <div className="overflow-hidden rounded-xl sm:rounded-2xl bg-black">
+          <section aria-label="Warehouse Simulation VFX" className="mx-auto mb-16 max-w-[960px] px-6 sm:mb-20 sm:px-8">
+            <div className="overflow-hidden rounded-lg border border-border bg-black">
               <BreakdownMedia
                 image={pyroLoopItem.image}
                 loopVideo={pyroLoopItem.loopVideo}
@@ -199,26 +186,25 @@ export default function ProjectDetailPage({ params }: Props) {
                 link={pyroLoopItem.link}
               />
             </div>
-            <div className="mt-3 flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="text-sm sm:text-base font-medium text-white/90">
+            <div className="mt-3 flex items-center justify-between border-b border-border/70 pb-3">
+              <h3 className="text-[14.5px] font-medium text-foreground">
                 {pyroLoopItem.title}
               </h3>
             </div>
           </section>
         )}
 
-        {/* 3. COMBAT, CINEMATIC & VIEWPORT CAPTURES */}
-        <section aria-label="Cinematic & Combat VFX Breakdown" className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-24 sm:mb-32">
-          <div className="mb-8">
-            <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-white mb-1.5 font-sans">
-              Cinematic & Gameplay VFX
+        <section aria-label="Cinematic & Combat VFX Breakdown" className="mx-auto mb-16 max-w-[960px] px-6 sm:mb-20 sm:px-8">
+          <div className="mb-7">
+            <h2 className="mb-1 font-sans text-[16px] font-medium tracking-[-0.01em] text-foreground">
+              Cinematic &amp; Gameplay VFX
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-light">
+            <p className="text-[13.5px] text-muted-foreground">
               Looping in-engine cinematic, simulation, and proprietary viewport captures.
             </p>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2">
             {combatLoopItems.map((item, i) => (
               <div
                 key={i}
@@ -226,7 +212,7 @@ export default function ProjectDetailPage({ params }: Props) {
                   i === combatLoopItems.length - 1 && combatLoopItems.length % 2 === 1 ? "sm:col-span-2" : ""
                 }`}
               >
-                <div className="overflow-hidden rounded-xl sm:rounded-2xl bg-black">
+                <div className="overflow-hidden rounded-lg border border-border bg-black">
                   <BreakdownMedia
                     image={item.image}
                     loopVideo={item.loopVideo}
@@ -235,8 +221,8 @@ export default function ProjectDetailPage({ params }: Props) {
                     link={item.link}
                   />
                 </div>
-                <div className="mt-2.5 flex items-center justify-between border-b border-white/10 pb-2.5">
-                  <h3 className="text-sm font-medium text-white/90">
+                <div className="mt-2.5 flex items-center justify-between border-b border-border/70 pb-2.5">
+                  <h3 className="text-[14px] font-medium text-foreground">
                     {item.title}
                   </h3>
                   {item.link && (
@@ -244,7 +230,7 @@ export default function ProjectDetailPage({ params }: Props) {
                       href={item.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] font-sans text-muted-foreground hover:text-primary hover:underline underline-offset-2 transition-colors flex items-center gap-1"
+                      className="flex items-center gap-1 font-sans text-[12px] text-muted-foreground underline decoration-foreground/20 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/70"
                     >
                       {item.link.includes("youtube.com") || item.link.includes("youtu.be") ? "YouTube" : "Footage"}
                     </a>
@@ -255,18 +241,17 @@ export default function ProjectDetailPage({ params }: Props) {
           </div>
         </section>
 
-        {/* 4. PRODUCTION STILLS & IN-ENGINE LIGHTING (ArtBlast Gallery) */}
-        <section aria-label="Production Stills & Visual Development" className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-24 sm:mb-32">
-          <div className="mb-8">
-            <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-white mb-1.5 font-sans">
-              Production Stills & Environment Volumetrics
+        <section aria-label="Production Stills & Visual Development" className="mx-auto mb-16 max-w-[960px] px-6 sm:mb-20 sm:px-8">
+          <div className="mb-7">
+            <h2 className="mb-1 font-sans text-[16px] font-medium tracking-[-0.01em] text-foreground">
+              Production Stills &amp; Environment Volumetrics
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-light">
-              High-resolution in-engine frames, dynamic lighting & architectural destruction.
+            <p className="text-[13.5px] text-muted-foreground">
+              High-resolution in-engine frames, dynamic lighting &amp; architectural destruction.
             </p>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2">
             {[
               {
                 src: "/images/projects/wolverine/wolverine-artblast-hangar.webp",
@@ -289,21 +274,21 @@ export default function ProjectDetailPage({ params }: Props) {
                 dim: "1600 × 900",
               },
             ].map((still, idx) => (
-              <figure key={idx} className="group flex flex-col justify-between">
-                <div className="relative aspect-video w-full overflow-hidden rounded-xl sm:rounded-2xl bg-black border border-white/5">
+              <figure key={idx} className="flex flex-col justify-between">
+                <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-black">
                   <Image
                     src={still.src}
                     alt={still.title}
                     fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                    sizes="(max-width: 1024px) 100vw, 1400px"
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 480px"
                   />
                 </div>
-                <figcaption className="mt-2.5 flex items-center justify-between border-b border-white/10 pb-2.5">
-                  <h3 className="text-sm font-medium text-white/90">
+                <figcaption className="mt-2.5 flex items-center justify-between border-b border-border/70 pb-2.5">
+                  <h3 className="text-[14px] font-medium text-foreground">
                     {still.title}
                   </h3>
-                  <span className="text-[11px] font-sans text-neutral-500">
+                  <span className="font-sans text-[12px] tabular-nums text-muted-foreground">
                     {still.dim}
                   </span>
                 </figcaption>
@@ -312,44 +297,39 @@ export default function ProjectDetailPage({ params }: Props) {
           </div>
         </section>
 
-        {/* 5. FULL SHOWREEL (55s) */}
         {embedUrl && (
-          <section aria-label="Master VFX Showreel" className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-24 sm:mb-32">
+          <section aria-label="Master VFX Showreel" className="mx-auto mb-16 max-w-[960px] px-6 sm:mb-20 sm:px-8">
             <div className="mb-6">
-              <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-white mb-1.5 font-sans">
+              <h2 className="mb-1 font-sans text-[16px] font-medium tracking-[-0.01em] text-foreground">
                 Project showreel (55s)
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-400 font-light">
+              <p className="text-[13.5px] text-muted-foreground">
                 Compiled gameplay and cinematic VFX sequences on PlayStation 5.
               </p>
             </div>
-            <div className="overflow-hidden rounded-xl sm:rounded-2xl bg-black">
-              <ProjectVideo
-                embedUrl={embedUrl}
-                watchUrl={project.watchUrl || getYoutubeWatchUrl(project.videoUrl!)}
-                poster={project.videoPoster || project.thumbnail || "/images/NWA.jpg"}
-                title={project.title}
-                videoTitle={project.videoTitle}
-              />
-            </div>
+            <ProjectVideo
+              embedUrl={embedUrl}
+              watchUrl={project.watchUrl || getYoutubeWatchUrl(project.videoUrl!)}
+              poster={project.videoPoster || project.thumbnail || "/images/NWA.jpg"}
+              title={project.title}
+              videoTitle={project.videoTitle}
+            />
           </section>
         )}
 
-        {/* 5. IN-GAME CREDITS & REFERENCE ARCHIVE */}
-        <section aria-label="In-Game Proof & References" className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-24 sm:mb-32">
+        <section aria-label="In-Game Proof & References" className="mx-auto mb-16 max-w-[960px] px-6 sm:mb-20 sm:px-8">
           <div className="mb-6">
-            <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-white mb-1.5 font-sans">
-              In-Game End Credits & Reference Footage
+            <h2 className="mb-1 font-sans text-[16px] font-medium tracking-[-0.01em] text-foreground">
+              In-Game End Credits &amp; Reference Footage
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-light">
+            <p className="text-[13.5px] text-muted-foreground">
               Official production verification and reference combat development archives.
             </p>
           </div>
 
-          {/* Featured In-Game End Credits Frame */}
           {creditsItem && (
-            <div className="mb-10">
-              <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-primary/30 bg-black">
+            <div className="mb-8">
+              <div className="overflow-hidden rounded-lg border border-border bg-black">
                 <BreakdownMedia
                   image={creditsItem.image}
                   loopVideo={creditsItem.loopVideo}
@@ -358,24 +338,24 @@ export default function ProjectDetailPage({ params }: Props) {
                   link={creditsItem.link}
                 />
               </div>
-              <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div className="mt-3 flex flex-col justify-between gap-3 border-b border-border/70 pb-4 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-2.5">
-                  <h3 className="text-sm sm:text-base font-medium text-white">
+                  <h3 className="text-[14.5px] font-medium text-foreground">
                     {creditsItem.title}
                   </h3>
                   {creditsItem.tag && (
-                    <span className="rounded bg-primary/20 border border-primary/30 px-2 py-0.5 text-xs font-sans text-primary font-medium">
-                      {creditsItem.tag}
+                    <span className="font-sans text-[12px] text-muted-foreground">
+                      · {creditsItem.tag}
                     </span>
                   )}
                 </div>
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <div className="flex shrink-0 flex-wrap items-center gap-4">
                   {creditsItem.link && (
                     <a
                       href={creditsItem.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-primary/20 shrink-0"
+                      className="text-[13px] font-medium text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
                     >
                       Verify on YouTube
                     </a>
@@ -385,7 +365,7 @@ export default function ProjectDetailPage({ params }: Props) {
                       href={project.mobyGamesUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/10 shrink-0"
+                      className="text-[13px] font-medium text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
                     >
                       MobyGames Credit
                     </a>
@@ -395,7 +375,6 @@ export default function ProjectDetailPage({ params }: Props) {
             </div>
           )}
 
-          {/* 4-Card Reference Grid */}
           <div className="grid gap-4 sm:grid-cols-2">
             {referenceFootageItems.map((refItem, idx) => (
               <a
@@ -403,24 +382,24 @@ export default function ProjectDetailPage({ params }: Props) {
                 href={refItem.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3.5 rounded-xl border border-white/10 bg-white/[0.02] p-3.5 transition-all hover:border-primary/50 hover:bg-white/[0.04]"
+                className="group flex items-center gap-3.5 rounded-lg border border-border bg-section p-3 transition-colors hover:border-border-hover"
               >
-                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-black border border-white/10">
+                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-md border border-border bg-black">
                   <Image
                     src={refItem.image}
                     alt={refItem.title}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="object-cover"
                   />
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition-colors">
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/30">
                     <Play className="h-3.5 w-3.5 fill-white text-white" />
                   </div>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h4 className="text-xs sm:text-sm font-medium text-white group-hover:text-primary transition-colors line-clamp-1">
+                  <h4 className="line-clamp-1 text-[13.5px] font-medium text-foreground group-hover:underline underline-offset-4">
                     {refItem.title}
                   </h4>
-                  <p className="mt-0.5 text-[11px] font-sans text-muted-foreground flex items-center gap-1">
+                  <p className="mt-0.5 font-sans text-[12px] text-muted-foreground">
                     Public Footage
                   </p>
                 </div>
@@ -429,46 +408,38 @@ export default function ProjectDetailPage({ params }: Props) {
           </div>
         </section>
 
-        {/* 6. PRODUCTION COLOPHON / TECH SPECS */}
-        <footer className="mx-auto max-w-5xl px-6 pt-12 border-t border-white/15">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pb-6 border-b border-white/10">
+        <footer className="mx-auto mt-16 max-w-[960px] border-t border-border px-6 pt-10 sm:px-8">
+          <div className="grid grid-cols-2 gap-6 border-b border-border/70 pb-6 sm:grid-cols-4">
             <div>
-              <p className="text-[10px] font-sans tracking-normal text-primary">Role</p>
-              <p className="font-medium text-white mt-1 text-sm">{project.role}</p>
+              <p className="font-sans text-[12px] text-muted-foreground">Role</p>
+              <p className="mt-1 text-[14px] font-medium text-foreground">{project.role}</p>
             </div>
             <div>
-              <p className="text-[10px] font-sans tracking-normal text-primary">Engine</p>
-              <p className="font-medium text-white mt-1 text-sm">{project.engine || "Proprietary Engine"}</p>
+              <p className="font-sans text-[12px] text-muted-foreground">Engine</p>
+              <p className="mt-1 text-[14px] font-medium text-foreground">{project.engine || "Proprietary Engine"}</p>
             </div>
             <div>
-              <p className="text-[10px] font-sans tracking-normal text-primary">Platform</p>
-              <p className="font-medium text-white mt-1 text-sm">{project.platform || "PlayStation 5"}</p>
+              <p className="font-sans text-[12px] text-muted-foreground">Platform</p>
+              <p className="mt-1 text-[14px] font-medium text-foreground">{project.platform || "PlayStation 5"}</p>
             </div>
             <div>
-              <p className="text-[10px] font-sans tracking-normal text-primary">Studio / Client</p>
-              <p className="font-medium text-white mt-1 text-sm">
+              <p className="font-sans text-[12px] text-muted-foreground">Studio / Client</p>
+              <p className="mt-1 text-[14px] font-medium text-foreground">
                 {project.studio ? `${project.studio} / ${project.client}` : project.client}
               </p>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[10px] font-sans tracking-normal text-muted-foreground mr-1.5">Tools:</span>
-              {project.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="text-xs font-sans px-2 py-0.5 rounded border border-white/10 bg-white/[0.03] text-neutral-300"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+          <div className="flex flex-col justify-between gap-4 pt-6 sm:flex-row sm:items-center">
+            <p className="font-sans text-[12.5px] text-muted-foreground">
+              <span className="mr-1.5 text-muted-foreground/70">Tools:</span>
+              {project.techStack.join(" · ")}
+            </p>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p className="text-xs text-muted-foreground">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <p className="text-[12.5px] text-muted-foreground">
                 Production Credit:{" "}
-                <span className="text-white font-medium">
+                <span className="font-medium text-foreground">
                   {project.productionCredit ?? "Sparx* (Virtuos) for Insomniac Games"}
                 </span>
               </p>
@@ -477,7 +448,7 @@ export default function ProjectDetailPage({ params }: Props) {
                   href={project.mobyGamesUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-sans text-primary hover:text-white hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center gap-1 font-sans text-[12.5px] text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
                 >
                   Verified on MobyGames
                 </a>
@@ -490,12 +461,11 @@ export default function ProjectDetailPage({ params }: Props) {
   }
 
   return (
-    <article className="w-full bg-[#07090D] text-foreground pb-24 pt-20 sm:pt-24">
-      {/* 1. TOP BREADCRUMB / ACTION BAR */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-6 flex items-center justify-between">
+    <article className="w-full bg-background pt-28 pb-20 text-foreground">
+      <div className="mx-auto mb-6 flex max-w-[960px] items-center justify-between px-6 sm:px-8">
         <Link
           href="/portfolio"
-          className="group inline-flex min-h-11 items-center gap-2 text-xs font-sans tracking-normal text-muted-foreground hover:text-white transition-colors"
+          className="group inline-flex min-h-11 items-center gap-2 font-sans text-[13px] text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
           All Work
@@ -506,7 +476,7 @@ export default function ProjectDetailPage({ params }: Props) {
               href={project.steamUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1 text-xs font-sans text-muted-foreground hover:text-white hover:underline underline-offset-4 transition-colors"
+              className="inline-flex min-h-11 items-center gap-1 font-sans text-[13px] text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
             >
               Official Store
             </a>
@@ -514,17 +484,16 @@ export default function ProjectDetailPage({ params }: Props) {
         )}
       </div>
 
-      {/* 2. EDITORIAL HERO HEADER */}
-      <header className="mx-auto max-w-6xl px-6 pt-10 pb-12 sm:pt-16 sm:pb-16">
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-sans font-extrabold tracking-tight text-white mb-3">
+      <header className="mx-auto max-w-[960px] px-6 pb-12 sm:px-8 sm:pb-14">
+        <h1 className="mb-2 font-sans text-[26px] font-medium tracking-[-0.02em] text-foreground sm:text-[34px]">
           {project.title}
         </h1>
 
-        <p className="text-sm sm:text-base text-muted-foreground font-light">
+        <p className="text-[14px] text-muted-foreground">
           {getProjectByline(project)} · {project.duration ?? project.year}
         </p>
 
-        <p className="mt-2 text-[13px] font-sans text-muted-foreground/80">
+        <p className="mt-1.5 font-sans text-[13px] text-muted-foreground/80">
           {[
             ...project.categories.map((cat) => CATEGORY_LABELS[cat] ?? cat),
             project.engine,
@@ -535,18 +504,18 @@ export default function ProjectDetailPage({ params }: Props) {
         </p>
 
         {(project.description || project.workSummary) && (
-          <p className="max-w-2xl text-sm sm:text-base text-neutral-300 font-light leading-relaxed mt-6">
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-foreground/85">
             {project.description || project.workSummary}
           </p>
         )}
 
         {project.mobyGamesUrl && (
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <a
               href={project.mobyGamesUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-section px-4 py-2 text-xs font-sans font-medium text-white hover:border-primary/60 hover:text-primary transition-colors"
+              className="inline-flex min-h-10 items-center gap-2 rounded-md border border-border bg-section px-4 py-2 font-sans text-[13px] font-medium text-foreground transition-colors hover:border-border-hover hover:text-foreground"
             >
               <span>Verified Game Credit on MobyGames</span>
             </a>
@@ -554,23 +523,22 @@ export default function ProjectDetailPage({ params }: Props) {
         )}
       </header>
 
-      {/* 3. EVIDENCE BREAKDOWN (Full-bleed widescreen cards) */}
       {project.evidenceBreakdown && project.evidenceBreakdown.length > 0 && (
-        <section aria-label="Production Breakdown" className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-20 sm:mb-28">
-          <div className="mb-8">
-            <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-white mb-1.5 font-sans">
+        <section aria-label="Production Breakdown" className="mx-auto mb-16 max-w-[960px] px-6 sm:mb-20 sm:px-8">
+          <div className="mb-7">
+            <h2 className="mb-1 font-sans text-[16px] font-medium tracking-[-0.01em] text-foreground">
               {project.slug === "spider-man-2"
                 ? "Cinematic VFX, Project Context & Credits"
                 : "Production Breakdown"}
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-light">
+            <p className="text-[13.5px] text-muted-foreground">
               {project.slug === "spider-man-2"
                 ? "Real-time gameplay captures, environmental destruction & in-game credits."
                 : "In-engine captures, fluid simulations & real-time visual assets."}
             </p>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2">
             {project.evidenceBreakdown.map((item, i) => (
               <figure
                 key={i}
@@ -580,7 +548,7 @@ export default function ProjectDetailPage({ params }: Props) {
                     : ""
                 }`}
               >
-                <div className="overflow-hidden rounded-xl sm:rounded-2xl bg-black border border-white/5">
+                <div className="overflow-hidden rounded-lg border border-border bg-black">
                   <BreakdownMedia
                     image={item.image}
                     loopVideo={item.loopVideo}
@@ -589,13 +557,13 @@ export default function ProjectDetailPage({ params }: Props) {
                     link={item.link}
                   />
                 </div>
-                <figcaption className="mt-2.5 flex items-center justify-between gap-3 border-b border-white/10 pb-2.5">
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
-                    <h3 className="text-sm font-medium text-white/90">
+                <figcaption className="mt-2.5 flex items-center justify-between gap-3 border-b border-border/70 pb-2.5">
+                  <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <h3 className="text-[14px] font-medium text-foreground">
                       {item.title}
                     </h3>
                     {item.tag && (
-                      <span className="text-[11px] font-sans text-neutral-400 whitespace-nowrap">
+                      <span className="whitespace-nowrap font-sans text-[12px] text-muted-foreground">
                         · {item.tag}
                       </span>
                     )}
@@ -605,11 +573,7 @@ export default function ProjectDetailPage({ params }: Props) {
                       href={item.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`text-[11px] font-sans transition-colors flex items-center gap-1 shrink-0 ${
-                        item.link.includes("mobygames")
-                          ? "text-primary hover:text-white font-medium"
-                          : "text-muted-foreground hover:text-primary"
-                      }`}
+                      className="flex shrink-0 items-center gap-1 font-sans text-[12px] font-medium text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
                     >
                       {item.link.includes("mobygames") ? "MobyGames Credit" : "Footage"}
                     </a>
@@ -621,7 +585,7 @@ export default function ProjectDetailPage({ params }: Props) {
                           href={ts.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[11px] font-sans text-primary-hover hover:underline flex items-center gap-0.5"
+                          className="flex items-center gap-0.5 font-sans text-[12px] text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground"
                         >
                           {ts.time}
                         </a>
@@ -630,7 +594,7 @@ export default function ProjectDetailPage({ params }: Props) {
                   ) : null}
                 </figcaption>
                 {item.caption && (
-                  <p className="mt-1 text-xs text-neutral-400 font-light leading-relaxed">
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
                     {item.caption}
                   </p>
                 )}
@@ -640,15 +604,14 @@ export default function ProjectDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* 4. BREAKDOWN CLIPS (e.g. Fortnite: 6 responsive clips in grid) */}
       {project.breakdownClips && project.breakdownClips.length > 0 && (
-        <section aria-label="Selected Breakdown Clips" className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-20 sm:mb-28">
-          <div className="mb-8">
-            <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-white mb-1.5 font-sans">
+        <section aria-label="Selected Breakdown Clips" className="mx-auto mb-16 max-w-[960px] px-6 sm:mb-20 sm:px-8">
+          <div className="mb-7">
+            <h2 className="mb-1 font-sans text-[16px] font-medium tracking-[-0.01em] text-foreground">
               Selected Breakdown Clips
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-light">
-              High-tempo live gameplay captures, animated pop-up graphics & stylized Niagara effects.
+            <p className="text-[13.5px] text-muted-foreground">
+              High-tempo live gameplay captures, animated pop-up graphics &amp; stylized Niagara effects.
             </p>
           </div>
 
@@ -665,30 +628,30 @@ export default function ProjectDetailPage({ params }: Props) {
                   rel="noopener noreferrer"
                   className="group flex flex-col justify-between"
                 >
-                  <div className="relative aspect-video w-full overflow-hidden rounded-xl sm:rounded-2xl bg-black border border-white/5">
+                  <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-black transition-colors group-hover:border-border-hover">
                     <Image
                       src={`https://img.youtube.com/vi/${id}/sddefault.jpg`}
                       alt={clip.title}
                       fill
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 310px"
                     />
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition-colors">
-                      <div className="rounded-full bg-white/10 backdrop-blur-md border border-white/20 p-3 text-white shadow-xl group-hover:scale-110 group-hover:bg-primary group-hover:border-primary transition-all">
-                        <Play className="h-4 w-4 fill-white ml-0.5" />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/15">
+                      <div className="rounded-full border border-white/20 bg-black/70 p-2.5 text-white shadow-sm">
+                        <Play className="ml-0.5 h-4 w-4 fill-white" />
                       </div>
                     </div>
                   </div>
-                  <div className="mt-2.5 flex items-center justify-between border-b border-white/10 pb-2.5">
-                    <h3 className="text-sm font-medium text-white/90 group-hover:text-primary transition-colors">
+                  <div className="mt-2.5 flex items-center justify-between border-b border-border/70 pb-2.5">
+                    <h3 className="text-[14px] font-medium text-foreground group-hover:underline underline-offset-4">
                       {clip.title}
                     </h3>
-                    <span className="text-[11px] font-sans text-muted-foreground group-hover:text-white transition-colors flex items-center gap-1">
+                    <span className="font-sans text-[12px] text-muted-foreground transition-colors group-hover:text-foreground">
                       Watch
                     </span>
                   </div>
                   {clip.caption && (
-                    <p className="mt-1 text-xs text-neutral-400 font-light leading-relaxed">
+                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
                       {clip.caption}
                     </p>
                   )}
@@ -699,72 +662,68 @@ export default function ProjectDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* 5. MASTER VFX REEL OR HERO DISPLAY */}
       {embedUrl ? (
-        <section aria-label="Project showreel" className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-20 sm:mb-28">
+        <section aria-label="Project showreel" className="mx-auto mb-16 max-w-[960px] px-6 sm:mb-20 sm:px-8">
           <div className="mb-6">
-            <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-white mb-1.5 font-sans">
+            <h2 className="mb-1 font-sans text-[16px] font-medium tracking-[-0.01em] text-foreground">
               Project showreel
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-light">
+            <p className="text-[13.5px] text-muted-foreground">
               High-definition in-engine sequences and gameplay montage.
             </p>
           </div>
-          <div className="overflow-hidden rounded-xl sm:rounded-2xl bg-black border border-white/5">
-            <ProjectVideo
-              embedUrl={embedUrl}
-              watchUrl={project.watchUrl || (project.videoUrl ? getYoutubeWatchUrl(project.videoUrl) : "")}
-              poster={project.videoPoster || project.thumbnail || "/images/NWA.jpg"}
-              title={project.title}
-              videoTitle={project.videoTitle}
-            />
-          </div>
+          <ProjectVideo
+            embedUrl={embedUrl}
+            watchUrl={project.watchUrl || (project.videoUrl ? getYoutubeWatchUrl(project.videoUrl) : "")}
+            poster={project.videoPoster || project.thumbnail || "/images/NWA.jpg"}
+            title={project.title}
+            videoTitle={project.videoTitle}
+          />
         </section>
       ) : !project.evidenceBreakdown || project.evidenceBreakdown.length === 0 ? (
         project.thumbnail ? (
-          <section aria-label="Hero Showcase" className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-20 sm:mb-28">
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl sm:rounded-2xl bg-black border border-white/5">
+          <section aria-label="Hero Showcase" className="mx-auto mb-16 max-w-[960px] px-6 sm:mb-20 sm:px-8">
+            <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-black">
               <Image
                 src={project.thumbnail}
                 alt={project.title}
                 fill
                 className="object-cover"
                 priority
-                sizes="(max-width: 1024px) 100vw, 1400px"
+                sizes="(max-width: 1024px) 100vw, 960px"
               />
             </div>
           </section>
         ) : null
       ) : null}
 
-      {/* 6. PRODUCTION GALLERY */}
       {project.images && project.images.length > 0 && (!project.evidenceBreakdown || project.evidenceBreakdown.length === 0) && (
-        <section aria-label="Production Gallery" className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-20 sm:mb-28">
-          <div className="mb-8">
-            <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-white mb-1.5 font-sans">
+        <section aria-label="Production Gallery" className="mx-auto mb-16 max-w-[960px] px-6 sm:mb-20 sm:px-8">
+          <div className="mb-7">
+            <h2 className="mb-1 font-sans text-[16px] font-medium tracking-[-0.01em] text-foreground">
               Production Gallery
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-light">
-              High-resolution in-engine captures, material passes & visual development frames.
+            <p className="text-[13.5px] text-muted-foreground">
+              High-resolution in-engine captures, material passes &amp; visual development frames.
             </p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {project.images.map((img, i) => (
-              <figure key={i} className="group flex flex-col justify-between">
-                <div className="relative aspect-video w-full overflow-hidden rounded-xl sm:rounded-2xl bg-black border border-white/5">
+              <figure key={i} className="flex flex-col justify-between">
+                <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-black">
                   <Image
                     src={img}
                     alt={`${project.title} Capture ${i + 1}`}
                     fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 310px"
                   />
                 </div>
-                <figcaption className="mt-2.5 flex items-center justify-between border-b border-white/10 pb-2.5">
-                  <h3 className="text-sm font-medium text-white/90">
+                <figcaption className="mt-2.5 flex items-center justify-between border-b border-border/70 pb-2.5">
+                  <h3 className="text-[14px] font-medium text-foreground">
                     {project.title} Frame
                   </h3>
-                  <span className="text-[11px] font-sans text-neutral-500">
+                  <span className="font-sans text-[12px] tabular-nums text-muted-foreground">
                     Shot {String(i + 1).padStart(2, "0")}
                   </span>
                 </figcaption>
@@ -774,28 +733,27 @@ export default function ProjectDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* 7. PRODUCTION SCOPE & MANDATE */}
-      <section aria-label="My part in the production" className="mx-auto max-w-4xl px-6 mb-20 sm:mb-28">
-        <div className="border-t border-white/10 pt-10">
-          <h2 className="text-xs font-sans tracking-normal text-primary mb-4">
+      <section aria-label="My part in the production" className="mx-auto mb-16 max-w-[960px] px-6 sm:mb-20 sm:px-8">
+        <div className="border-t border-border pt-10">
+          <h2 className="mb-4 font-sans text-[15px] font-medium tracking-[-0.01em] text-foreground">
             My part in the production
           </h2>
           <div className="space-y-4">
             {project.contributions.map((item, i) => (
-              <p key={i} className="text-base sm:text-lg text-neutral-300 font-light leading-relaxed">
+              <p key={i} className="max-w-2xl text-[15px] leading-relaxed text-foreground/85">
                 {item}
               </p>
             ))}
           </div>
 
           {technicalNotes.length > 0 && (
-            <div className="mt-8 pt-8 border-t border-white/5">
-              <h3 className="text-xs font-sans tracking-normal text-muted-foreground mb-3">
+            <div className="mt-8 border-t border-border/70 pt-8">
+              <h3 className="mb-3 font-sans text-[14px] font-medium text-foreground">
                 Technical Notes
               </h3>
               <div className="space-y-2">
                 {technicalNotes.slice(0, 3).map((note, i) => (
-                  <p key={i} className="text-sm text-neutral-400 font-light leading-relaxed">
+                  <p key={i} className="max-w-2xl text-[13.5px] leading-relaxed text-muted-foreground">
                     {note}
                   </p>
                 ))}
@@ -805,64 +763,54 @@ export default function ProjectDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 8. STUDIO COLOPHON FOOTER */}
-      <footer className="mx-auto max-w-5xl px-6 pt-16 mt-20 border-t border-white/15">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8 text-xs">
+      <footer className="mx-auto mt-16 max-w-[960px] border-t border-border px-6 pt-10 sm:px-8">
+        <div className="mb-6 grid grid-cols-2 gap-6 text-xs sm:grid-cols-4">
           <div>
-            <span className="text-neutral-500 font-sans tracking-normal block mb-1">
+            <span className="mb-1 block font-sans text-[12px] text-muted-foreground">
               Role
             </span>
-            <span className="text-white font-medium text-sm">{project.role}</span>
+            <span className="text-[14px] font-medium text-foreground">{project.role}</span>
           </div>
           <div>
-            <span className="text-neutral-500 font-sans tracking-normal block mb-1">
+            <span className="mb-1 block font-sans text-[12px] text-muted-foreground">
               Engine
             </span>
-            <span className="text-primary font-medium text-sm">
+            <span className="text-[14px] font-medium text-foreground">
               {project.engine || "Proprietary"}
             </span>
           </div>
           <div>
-            <span className="text-neutral-500 font-sans tracking-normal block mb-1">
+            <span className="mb-1 block font-sans text-[12px] text-muted-foreground">
               Platform
             </span>
-            <span className="text-white font-medium text-sm">
+            <span className="text-[14px] font-medium text-foreground">
               {project.platform || "Console / PC"}
             </span>
           </div>
           <div>
-            <span className="text-neutral-500 font-sans tracking-normal block mb-1">
+            <span className="mb-1 block font-sans text-[12px] text-muted-foreground">
               {project.studio
                 ? project.projectType === "film"
                   ? "Studio / Release"
                   : "Studio / Client"
                 : "Client"}
             </span>
-            <span className="text-white font-medium text-sm">
+            <span className="text-[14px] font-medium text-foreground">
               {project.studio ? `${project.studio} / ${project.client}` : project.client}
             </span>
           </div>
         </div>
 
-        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-sans text-neutral-500 tracking-normal mr-2">
-              Tech:
-            </span>
-            {project.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-sans text-neutral-300"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-border/70 pt-6 sm:flex-row sm:items-center">
+          <p className="font-sans text-[12.5px] text-muted-foreground">
+            <span className="mr-1.5 text-muted-foreground/70">Tech:</span>
+            {project.techStack.join(" · ")}
+          </p>
 
           <div className="flex flex-wrap items-center gap-4">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-[12.5px] text-muted-foreground">
               Production Credit:{" "}
-              <span className="text-white font-medium">
+              <span className="font-medium text-foreground">
                 {project.productionCredit ??
                   (project.role.toLowerCase().includes("freelance")
                     ? `Freelance / ${project.client}`
@@ -876,7 +824,7 @@ export default function ProjectDetailPage({ params }: Props) {
                 href={project.mobyGamesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-sans text-primary hover:text-white hover:underline underline-offset-4 transition-colors"
+                className="inline-flex items-center gap-1 font-sans text-[12.5px] text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
               >
                 MobyGames Credit
               </a>
@@ -886,7 +834,7 @@ export default function ProjectDetailPage({ params }: Props) {
                 href={project.steamUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-sans text-muted-foreground hover:text-white hover:underline underline-offset-4 transition-colors"
+                className="inline-flex items-center gap-1 font-sans text-[12.5px] text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
               >
                 Steam
               </a>

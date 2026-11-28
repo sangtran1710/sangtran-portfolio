@@ -83,7 +83,7 @@ export interface SkillGroup {
 }
 
 export const SITE = {
-  title: "Henry Tran — Senior VFX Artist",
+  title: "Henry Tran · Senior VFX Artist",
   description:
     "Senior VFX Artist specializing in real-time effects, shaders, and engine tools for AAA games, in-engine cinematics, and interactive experiences.",
   email: "sangminhtran1710@gmail.com",
@@ -252,7 +252,7 @@ export const PROJECTS: Project[] = [
     watchUrl: "https://www.youtube.com/watch?v=G4sMyUQ6s3w",
     videoPoster: "/images/projects/wolverine/wolverine-video-poster.webp",
     videoTitle: "Marvel's Wolverine - Master VFX Showreel (55s)",
-    previewVideo: "/video/previews/wolverine-preview.mp4",
+    previewVideo: "/video/previews/wolverine-hero-clean.mp4",
     evidenceBreakdown: [
       {
         image: "/images/projects/wolverine/wolverine-helix-core.webp",

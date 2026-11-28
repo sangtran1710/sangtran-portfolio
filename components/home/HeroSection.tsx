@@ -1,249 +1,120 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useLanguage } from "@/components/providers/LanguageProvider";
-import { getLocalizedHero } from "@/lib/portfolio-content";
-import { useCanHover } from "@/lib/use-media";
+import { Play } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
+import { HandArrowDown, HandUnderline } from "@/components/ui/HandDrawn";
 import { mediaUrl, prefersSaveData } from "@/lib/media";
 
-interface HeroShot {
-  id: string;
-  title: string;
-  meta: string;
-  poster: string;
-  videoSrc: string;
-  href: string;
-}
-
-const HERO_SHOTS: HeroShot[] = [
-  {
-    id: "wolverine",
-    title: "Marvel's Wolverine",
-    meta: "Insomniac Games · PS5",
-    poster: "/images/hero-wolverine-night-assault.webp",
-    videoSrc: "/video/previews/wolverine-preview.mp4",
-    href: "/projects/wolverine",
-  },
-  {
-    id: "spider-man-2",
-    title: "Marvel's Spider-Man 2",
-    meta: "Insomniac Games · PS5",
-    poster: "/images/projects/spider-man-2/story-fire.webp",
-    videoSrc: "/video/previews/spider-man-2-preview.mp4",
-    href: "/projects/spider-man-2",
-  },
-  {
-    id: "fortnite-remix",
-    title: "Fortnite: Remix Finale",
-    meta: "Epic Games · Unreal Engine",
-    poster: "/images/showreel/shot-01-fortnite.webp",
-    videoSrc: "/video/previews/fortnite-preview.mp4",
-    href: "/projects/fortnite-remix",
-  },
-  {
-    id: "new-world",
-    title: "New World: Aeternum",
-    meta: "Amazon Games · Unreal Engine",
-    poster: "/images/optimized/new-world-aeternum.jpg",
-    videoSrc: "/video/previews/new-world-preview.mp4",
-    href: "/projects/new-world",
-  },
-];
-
-const ROTATE_MS = 8000;
 const subscribe = () => () => {};
 
 export default function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
-  const [activeShot, setActiveShot] = useState(0);
-  const [userLocked, setUserLocked] = useState(false);
-  const [inView, setInView] = useState(true);
   const mounted = useSyncExternalStore(subscribe, () => true, () => false);
-  const { locale } = useLanguage();
-  const hero = getLocalizedHero(locale);
-  const isVi = locale === "vi";
   const prefersReducedMotion = useReducedMotion();
-  const canHover = useCanHover();
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
-  const contentY = useTransform(scrollYProgress, [0, 0.55], [0, -28]);
-
-  // Pause all motion once the hero leaves the viewport.
-  useEffect(() => {
-    const node = sectionRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
-      threshold: 0.1,
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (prefersReducedMotion || userLocked || !inView) return;
-    const interval = window.setInterval(() => {
-      setActiveShot((current) => (current + 1) % HERO_SHOTS.length);
-    }, ROTATE_MS);
-    return () => window.clearInterval(interval);
-  }, [prefersReducedMotion, userLocked, inView]);
-
-  const [heroVideoReady, setHeroVideoReady] = useState(false);
-
-  useEffect(() => {
-    if (prefersReducedMotion || prefersSaveData()) return;
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(() => setHeroVideoReady(true), { timeout: 1000 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const timer = globalThis.setTimeout(() => setHeroVideoReady(true), 250);
-    return () => globalThis.clearTimeout(timer);
-  }, [prefersReducedMotion]);
-
-  useEffect(() => {
-    if (prefersReducedMotion || !heroVideoReady) return;
-    videoRefs.current.forEach((video, index) => {
-      if (!video) return;
-      if (index === activeShot && inView) {
-        void video.play().catch(() => {});
-      } else {
-        video.pause();
-        if (index !== activeShot) video.currentTime = 0;
-      }
-    });
-  }, [activeShot, inView, prefersReducedMotion, heroVideoReady]);
-
-  const currentShot = HERO_SHOTS[activeShot] ?? HERO_SHOTS[0];
+  const showLoopVideo = mounted && !prefersReducedMotion && !prefersSaveData();
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative flex min-h-[72svh] items-end overflow-hidden border-b border-border bg-background pt-[4.5rem]"
-    >
-      <div className="absolute inset-0">
-        {HERO_SHOTS.map((shot, index) => {
-          const isActive = activeShot === index;
-          return (
-            <div
-              key={shot.id}
-              aria-hidden="true"
-              className={`absolute inset-0 transition-opacity duration-700 ease-out motion-reduce:transition-none ${
-                isActive ? "opacity-95" : "opacity-0"
-              }`}
-            >
-              <Image
-                src={shot.poster}
-                alt=""
-                fill
-                priority={index === 0}
-                sizes="100vw"
-                className="object-cover object-[50%_30%]"
-              />
-              {!prefersReducedMotion && canHover && heroVideoReady && (
-                <video
-                  ref={(el) => {
-                    videoRefs.current[index] = el;
-                  }}
-                  src={mediaUrl(shot.videoSrc)}
-                  poster={shot.poster}
-                  muted
-                  loop
-                  playsInline
-                  preload="none"
-                  className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
-                />
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(22,26,35,0.85)_0%,rgba(22,26,35,0.42)_48%,rgba(22,26,35,0.08)_100%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(0deg,rgba(22,26,35,0.95)_0%,rgba(22,26,35,0)_100%)]" />
-
-      <motion.div
-        style={mounted && prefersReducedMotion ? undefined : { opacity: contentOpacity, y: contentY }}
-        className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-14 sm:px-8 sm:pb-16 lg:px-12 lg:pb-20"
-      >
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
-          <div className="max-w-3xl">
-            <h1 className="font-sans text-5xl font-normal leading-none tracking-tight text-white sm:text-6xl lg:text-7xl">
-              {hero.name}
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground sm:text-lg">
-              Senior VFX Artist
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-base font-medium">
-              <Link
-                href="/portfolio"
-                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-6 py-2.5 text-background font-medium transition-colors duration-200 hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-              >
-                {isVi ? "Xem dự án" : "Selected work"}
-              </Link>
-              <Link
-                href="/showreel"
-                className="inline-flex min-h-11 items-center text-white underline-offset-4 hover:underline"
-              >
-                Showreel
-              </Link>
-            </div>
-
-            <div className="mt-6 lg:hidden">
-              <Link
-                href={currentShot.href}
-                className="inline-flex min-h-11 items-center text-[13px] font-sans text-muted-foreground underline-offset-4 hover:text-white hover:underline"
-              >
-                {currentShot.title} · {currentShot.meta}
-              </Link>
-            </div>
+    <section className="bg-background pt-24 pb-10 sm:pt-28 sm:pb-14">
+      <div className="mx-auto max-w-[960px] px-6 sm:px-8">
+        <div className="inline-flex items-center gap-3">
+          <div className="relative h-9 w-9 overflow-hidden rounded-full border border-foreground/15 bg-section">
+            <Image
+              src="/images/Portrait/avatar.webp"
+              alt="Henry Tran"
+              fill
+              priority
+              unoptimized
+              sizes="36px"
+              className="object-cover object-[center_28%]"
+            />
           </div>
-
-          {/* Desktop shot selector */}
-          <div className="hidden lg:block">
-            <ol className="divide-y divide-border/60 border-y border-border">
-              {HERO_SHOTS.map((shot, index) => {
-                const isActive = activeShot === index;
-                return (
-                  <li key={shot.id} className="relative">
-                    <Link
-                      href={shot.href}
-                      onMouseEnter={() => {
-                        setActiveShot(index);
-                        setUserLocked(true);
-                      }}
-                      onFocus={() => {
-                        setActiveShot(index);
-                        setUserLocked(true);
-                      }}
-                      className={`group relative flex w-full items-center justify-between gap-4 py-3.5 px-3.5 rounded-xl text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
-                        isActive ? "text-white" : "text-muted-foreground hover:text-white"
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.div
-                          layoutId="hero-shot-active-pill"
-                          className="pointer-events-none absolute inset-0 select-none rounded-xl bg-white/[0.07] border border-white/10 shadow-sm"
-                          transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                        />
-                      )}
-                      <span className="relative z-10 text-sm font-medium">
-                        {shot.title}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
+          <p className="text-[13.5px] font-medium text-muted-foreground">
+            Hi, I&apos;m Henry · Senior VFX Artist in Ho Chi Minh City
+          </p>
         </div>
-      </motion.div>
+
+        <h1 className="mt-4 max-w-[24ch] font-sans text-[28px] font-medium leading-[1.2] tracking-[-0.025em] text-foreground sm:text-[38px]">
+          I craft{" "}
+          <span className="relative inline-block">
+            real-time VFX
+            <HandUnderline className="absolute -bottom-1.5 left-0 h-2.5 w-full" />
+          </span>
+          , shaders, and destruction for AAA games.
+        </h1>
+
+        <p className="mt-4 max-w-[58ch] text-[15.5px] leading-[1.68] text-muted-foreground [text-wrap:pretty]">
+          Mostly fire, storms, impacts, and tools that feel great to play. Shipped work across{" "}
+          <span className="font-medium text-foreground">Marvel&apos;s Wolverine</span>,{" "}
+          <span className="font-medium text-foreground">Marvel&apos;s Spider-Man 2</span>,{" "}
+          <span className="font-medium text-foreground">Fortnite</span>, and{" "}
+          <span className="font-medium text-foreground">New World: Aeternum</span>.
+        </p>
+
+        <div className="mt-6 flex flex-wrap items-center gap-3 text-[13.5px]">
+          <Link
+            href="/showreel"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-foreground px-4 font-medium text-background shadow-sm transition-colors hover:bg-foreground/90"
+          >
+            <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+            <span>Watch showreel</span>
+            <span className="tabular-nums text-background/65">0:41</span>
+          </Link>
+          <Link
+            href="/about"
+            className="surface-card inline-flex h-10 items-center justify-center rounded-lg px-4 font-medium text-foreground transition-colors hover:border-border-hover"
+          >
+            About &amp; résumé
+          </Link>
+          <span className="ml-2 hidden items-center gap-1.5 text-[#B8522A] sm:inline-flex">
+            <span className="font-hand text-[19px] leading-none">a few favorites</span>
+            <HandArrowDown className="h-6 w-6 translate-y-1.5" />
+          </span>
+        </div>
+
+        <Link
+          href="/showreel"
+          aria-label="Watch full VFX showreel"
+          className="media-frame group relative mt-8 block aspect-[16/9] w-full overflow-hidden rounded-2xl transition-all duration-300 hover:border-foreground/25 hover:shadow-[0_18px_46px_-16px_rgba(31,28,24,0.24)]"
+        >
+          <Image
+            src="/images/hero-wolverine-night-assault.webp"
+            alt="Marvel's Wolverine real-time VFX showcase"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 960px"
+            className="object-cover object-[50%_30%] transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+          />
+          {showLoopVideo && (
+            <video
+              src={mediaUrl("/video/previews/wolverine-hero-clean.mp4")}
+              poster="/images/hero-wolverine-night-assault.webp"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+            />
+          )}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/65 to-transparent"
+          />
+          <div className="pointer-events-none absolute right-3.5 bottom-3.5 left-3.5 flex items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-black/60 px-2.5 py-1 text-[12px] text-white/90 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-white/80" />
+              Showreel preview · In-engine VFX
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-black/60 px-2.5 py-1 text-[12px] font-medium text-white backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-black">
+              <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+              Full reel (0:41)
+            </span>
+          </div>
+        </Link>
+      </div>
     </section>
   );
 }

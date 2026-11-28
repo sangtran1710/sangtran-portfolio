@@ -1,48 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { getLocalizedFeaturedProjects } from "@/lib/portfolio-content";
 import ProjectCard from "@/components/projects/ProjectCard";
 
 export default function FeaturedProjects() {
-  const { locale, copy } = useLanguage();
+  const { locale } = useLanguage();
   const projects = getLocalizedFeaturedProjects(locale);
-
   const isVi = locale === "vi";
 
   return (
     <section
       id="work"
-      className="scroll-mt-24 border-b border-border bg-background"
+      className="scroll-mt-20 bg-background py-12 sm:py-16"
     >
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-12 lg:py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="mb-8 flex flex-wrap items-baseline justify-between gap-4"
-        >
-          <div>
-            <h2 className="font-sans text-3xl font-normal tracking-tight text-white sm:text-4xl">
-              {copy.home.selectedWork}
-            </h2>
+      <div className="mx-auto max-w-[960px] px-6 sm:px-8">
+        <div className="mb-7 flex items-baseline justify-between gap-4">
+          <h2 className="font-sans text-[20px] font-medium tracking-[-0.02em] text-foreground sm:text-[22px]">
+            {isVi ? "Dự án nổi bật" : "Selected work"}
+          </h2>
+          <Link
+            href="/portfolio"
+            className="text-[13.5px] text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {isVi ? "Tất cả dự án →" : "All work →"}
+          </Link>
+        </div>
 
-          </div>
-
-        </motion.div>
-
-        {/* Editorial Rhythm: 1 Dominant Hero + 2 Supporting Releases */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="space-y-12"
-        >
-          {/* Dominant Hero: Marvel's Wolverine */}
+        <div className="space-y-8">
           {projects[0] && (
             <ProjectCard
               project={{
@@ -55,8 +41,7 @@ export default function FeaturedProjects() {
             />
           )}
 
-          {/* Supporting Duo: Spider-Man 2 & Fortnite */}
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {projects[1] && (
               <ProjectCard
                 project={{
@@ -76,15 +61,6 @@ export default function FeaturedProjects() {
               />
             )}
           </div>
-        </motion.div>
-
-        <div className="mt-12">
-          <Link
-            href="/portfolio"
-            className="text-base font-normal text-white underline-offset-4 hover:underline"
-          >
-            {isVi ? "Xem toàn bộ dự án →" : "All selected work →"}
-          </Link>
         </div>
       </div>
     </section>

@@ -4,44 +4,41 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { HandSparkle } from "@/components/ui/HandDrawn";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { SITE, SOCIALS } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.035,
-      delayChildren: 0.03,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 6 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] as any } },
-};
-
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const reducedMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
-  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const { copy } = useLanguage();
-  const navLinks = [
-    { href: "/", label: "Home" },
+
+  const desktopLinks = [
     { href: "/portfolio", label: "Work" },
     { href: "/showreel", label: "Showreel" },
-    { href: "/articles", label: "VFX Studies" },
+    { href: "/articles", label: "Studies" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ];
+
+  const mobileLinks = [
+    { href: "/", label: "Home" },
+    ...desktopLinks,
+  ];
+
+  const isRouteActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : href === "/articles"
+        ? pathname.startsWith("/articles") || pathname.startsWith("/blog")
+        : href === "/portfolio"
+          ? pathname.startsWith("/portfolio") || pathname.startsWith("/projects") || pathname.startsWith("/rnd")
+          : pathname.startsWith(href);
+
   const prefetchRoute = (href: string) => {
     if (href.endsWith(".html")) return;
     router.prefetch(href.split("#")[0]);
@@ -49,8 +46,9 @@ export default function Navbar() {
 
   useEffect(() => {
     const warmNavigation = () => {
-      const warmRoutes = ["/", "/portfolio", "/about", "/showreel", "/articles"];
-      warmRoutes.forEach((href) => router.prefetch(href));
+      ["/", "/portfolio", "/about", "/showreel", "/articles", "/contact"].forEach((href) =>
+        router.prefetch(href)
+      );
     };
 
     if ("requestIdleCallback" in window) {
@@ -63,192 +61,120 @@ export default function Navbar() {
   }, [router]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 w-full border-b border-border/70 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-6 sm:px-8 lg:px-12">
-        {/* Logo */}
+    <header className="fixed inset-x-0 top-0 z-50 w-full border-b border-foreground/[0.07] bg-background/85 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-[960px] items-center justify-between px-6 sm:px-8">
         <Link
           href="/"
           aria-label="Henry Tran, home"
-          className="group inline-flex min-h-11 min-w-11 items-center rounded-md font-sans leading-none outline-none transition-colors duration-200 hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-primary/80 focus-visible:ring-offset-4 focus-visible:ring-offset-background motion-reduce:transition-none"
+          className="inline-flex min-h-11 items-center font-sans text-[14.5px] font-medium tracking-[-0.01em] text-foreground outline-none transition-colors hover:text-foreground/80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
         >
-          <span aria-hidden="true" className="inline-flex items-baseline gap-0.5 text-[1.75rem] font-bold tracking-tight">
-            <span className="text-white transition-colors duration-200 group-hover:text-primary motion-reduce:transition-none">HT</span>
-            <span className="text-primary">.</span>
-          </span>
+          <span>Henry Tran</span>
+          <HandSparkle className="ml-1.5 h-3.5 w-3.5 text-[#D15A2A]" />
         </Link>
 
-        {/* Desktop nav — clean, borderless header links */}
-        <nav
-          className="hidden items-center gap-1 md:flex"
-          aria-label="Primary navigation"
-          onMouseLeave={() => setHoveredNav(null)}
-        >
-          {navLinks.map(({ href, label }) => {
-            const isActive =
-              href === "/"
-                ? pathname === "/"
-                : href === "/articles"
-                  ? pathname.startsWith("/articles") || pathname.startsWith("/blog")
-                  : href === "/portfolio"
-                    ? pathname.startsWith("/portfolio") || pathname.startsWith("/projects")
-                  : pathname.startsWith(href);
-            const isHovered = hoveredNav === href;
-
+        <nav className="hidden items-center gap-1.5 sm:flex" aria-label="Primary navigation">
+          {desktopLinks.map(({ href, label }) => {
+            const isActive = isRouteActive(href);
             return (
               <Link
                 key={href}
                 href={href}
                 prefetch={true}
-                onMouseEnter={() => {
-                  setHoveredNav(href);
-                  prefetchRoute(href);
-                }}
-                onFocus={() => {
-                  setHoveredNav(href);
-                  prefetchRoute(href);
-                }}
-                onBlur={() => setHoveredNav(null)}
-                onClick={() => {
-                  setHoveredNav(null);
-                }}
+                onMouseEnter={() => prefetchRoute(href)}
+                onFocus={() => prefetchRoute(href)}
                 className={cn(
-                  "relative inline-flex items-center px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary",
+                  "inline-flex h-8 items-center rounded-md px-3 text-[13.5px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
                   isActive
-                    ? "text-white font-semibold"
-                    : "text-neutral-400 hover:text-white"
+                    ? "bg-foreground/[0.08] font-medium text-foreground"
+                    : "text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground"
                 )}
               >
-                {/* Active page indicator: sleek glowing spring pill */}
-                {isActive && !reducedMotion && (
-                  <motion.div
-                    layoutId="navbar-active-pill"
-                    className="pointer-events-none absolute inset-0 select-none rounded-md bg-white/[0.08]"
-                    transition={{
-                      type: "spring",
-                      stiffness: 450,
-                      damping: 32,
-                    }}
-                  />
-                )}
-
-                {/* Floating hover capsule that glides across items */}
-                {isHovered && !isActive && !reducedMotion && (
-                  <motion.div
-                    layoutId="navbar-hover-capsule"
-                    className="pointer-events-none absolute inset-0 select-none rounded-md bg-white/[0.04]"
-                    transition={{
-                      type: "spring",
-                      stiffness: 450,
-                      damping: 30,
-                    }}
-                  />
-                )}
-
-                <span className="pointer-events-none relative z-10 select-none">{label}</span>
+                {label}
               </Link>
             );
           })}
         </nav>
 
-        {/* Mobile */}
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild className="md:hidden">
+          <SheetTrigger asChild className="sm:hidden">
             <Button
               variant="ghost"
               size="icon"
               aria-label={copy.nav.openMenu}
-              className="min-h-11 min-w-11 rounded-md text-white hover:bg-white/10"
+              className="min-h-11 min-w-11 rounded-md text-foreground hover:bg-section"
             >
               <Menu className="h-5 w-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-72 border-border bg-background p-0 text-white">
+          <SheetContent side="right" className="w-72 border-border bg-background p-0 text-foreground">
             <SheetTitle className="sr-only">Navigation menu</SheetTitle>
-            <motion.div
-              className="flex flex-col pt-20 px-6 gap-5"
-              variants={containerVariants}
-              initial={reducedMotion ? false : "hidden"}
-              animate="visible"
-            >
-              {navLinks.map(({ href, label }) => {
-                const isActive =
-                  href === "/"
-                    ? pathname === "/"
-                    : href === "/articles"
-                      ? pathname.startsWith("/articles") || pathname.startsWith("/blog")
-                      : href === "/portfolio"
-                        ? pathname.startsWith("/portfolio") || pathname.startsWith("/projects")
-                      : pathname.startsWith(href);
+            <div className="flex flex-col gap-1 px-6 pt-20">
+              {mobileLinks.map(({ href, label }) => {
+                const isActive = isRouteActive(href);
                 return (
-                  <motion.div key={label} variants={itemVariants}>
-                    <Link
-                      href={href}
-                      prefetch={true}
-                      onTouchStart={() => prefetchRoute(href)}
-                      onFocus={() => prefetchRoute(href)}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        "block py-2 text-base font-medium transition-colors",
-                        isActive ? "text-white" : "text-white/55 hover:text-white"
-                      )}
-                    >
-                      {label}
-                    </Link>
-                  </motion.div>
+                  <Link
+                    key={label}
+                    href={href}
+                    prefetch={true}
+                    onTouchStart={() => prefetchRoute(href)}
+                    onFocus={() => prefetchRoute(href)}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "inline-flex min-h-11 items-center rounded-md px-2 text-[15px] transition-colors",
+                      isActive
+                        ? "bg-foreground/[0.07] font-medium text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {label}
+                  </Link>
                 );
               })}
-              <motion.a
-                variants={itemVariants}
+              <a
                 href={SOCIALS.resume}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="block py-2 text-base font-medium text-white/55 transition-colors hover:text-white"
+                className="inline-flex min-h-11 items-center rounded-md px-2 text-[15px] text-muted-foreground transition-colors hover:text-foreground"
               >
                 {copy.nav.resume}
-              </motion.a>
+              </a>
 
-              {/* Quick Contact Footer in Mobile Drawer */}
-              <motion.div
-                variants={itemVariants}
-                className="mt-6 pt-6 border-t border-white/10 flex flex-col gap-3"
-              >
+              <div className="mt-8 flex flex-col gap-3 rounded-xl bg-foreground/[0.04] p-4">
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="font-sans text-xs text-primary hover:underline flex items-center gap-2"
+                  className="font-sans text-[13px] text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground"
                 >
-                  <span>{SITE.email}</span>
+                  {SITE.email}
                 </a>
-                <div className="flex items-center gap-3 pt-0.5 text-neutral-400">
+                <div className="flex items-center gap-2 pt-0.5 text-[12.5px] text-muted-foreground">
                   <a
                     href={SOCIALS.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-white transition-colors text-xs font-sans"
+                    className="rounded-md bg-foreground/[0.05] px-2.5 py-1 transition-colors hover:bg-foreground/[0.09] hover:text-foreground"
                   >
                     LinkedIn
                   </a>
-                  <span className="text-white/20">·</span>
                   <a
                     href={SOCIALS.artstation}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-white transition-colors text-xs font-sans"
+                    className="rounded-md bg-foreground/[0.05] px-2.5 py-1 transition-colors hover:bg-foreground/[0.09] hover:text-foreground"
                   >
                     ArtStation
                   </a>
-                  <span className="text-white/20">·</span>
                   <a
                     href={SOCIALS.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-white transition-colors text-xs font-sans"
+                    className="rounded-md bg-foreground/[0.05] px-2.5 py-1 transition-colors hover:bg-foreground/[0.09] hover:text-foreground"
                   >
                     GitHub
                   </a>
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </SheetContent>
         </Sheet>
       </div>

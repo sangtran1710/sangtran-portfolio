@@ -77,7 +77,7 @@ export default function MinimalFooter() {
       </div>
 
       <div className="mx-auto max-w-5xl px-6 py-4 text-center text-xs text-muted-foreground border-t border-border/40">
-        © {year} {SITE.title.split("—")[0].trim()}
+        © {year} {SITE.title.split("·")[0].trim()}
       </div>
     </footer>
   );

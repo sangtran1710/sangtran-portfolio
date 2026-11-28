@@ -43,11 +43,11 @@ export default function ProjectMyPage() {
     }
 
     return (
-        <main className="min-h-screen bg-background text-foreground selection:bg-teal-500/30">
-            <div className="relative mx-auto max-w-4xl px-6 py-24 sm:py-32">
+        <main className="min-h-screen bg-background text-foreground selection:bg-primary/20">
+            <div className="relative mx-auto max-w-[960px] px-6 py-24 sm:px-8 sm:py-32">
                 <Link
                     href="/portfolio#rnd"
-                    className="group mb-8 inline-flex items-center gap-2 text-sm font-medium text-white/50 hover:text-white transition-colors"
+                    className="group mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                 >
                     <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
                     Back to Experiments
@@ -55,14 +55,14 @@ export default function ProjectMyPage() {
 
                 <header className="mb-12">
                     <div className="flex items-center gap-2 mb-4">
-                        <span className="inline-flex items-center rounded-full bg-teal-400/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-300">
+                        <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
                             {project.category}
                         </span>
-                        <span className="text-xs font-semibold uppercase tracking-widest text-white/50">
+                        <span className="text-xs font-semibold uppercase tracking-widest text-quiet">
                             {project.year}
                         </span>
                     </div>
-                    <h1 className="text-4xl sm:text-6xl font-extrabold uppercase tracking-[0.1em] text-white asym-tight mb-4">
+                    <h1 className="font-sans text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-foreground sm:text-[38px] mb-4">
                         {project.title}
                     </h1>
 
@@ -70,7 +70,7 @@ export default function ProjectMyPage() {
                         {project.tools.map((tool) => (
                             <span
                                 key={tool}
-                                className="text-xs font-medium text-white/60 border border-white/20 rounded-md px-2.5 py-1 bg-white/5"
+                                className="text-xs font-medium text-muted-foreground border border-border rounded-md px-2.5 py-1 bg-card"
                             >
                                 {tool}
                             </span>
@@ -80,7 +80,7 @@ export default function ProjectMyPage() {
 
                 {/* Video Player */}
                 <div className="mb-16">
-                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 shadow-2xl bg-section">
+                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border shadow-lg bg-[#161514]">
                         <video
                             src="/video/project-my.mp4"
                             poster="/video/project-my-poster.jpg"
@@ -95,26 +95,26 @@ export default function ProjectMyPage() {
                 </div>
 
                 {/* Project Details */}
-                <div className="prose prose-invert max-w-none pt-8 border-t border-white/10">
-                    <h2 className="text-2xl font-bold text-white uppercase tracking-widest mb-6">About the Project</h2>
-                    <p className="text-white/70 leading-relaxed mb-6">
+                <div className="prose prose-stone max-w-none pt-8 border-t border-border">
+                    <h2 className="font-sans text-[20px] font-medium tracking-[-0.02em] text-foreground mb-5">About the project</h2>
+                    <p className="text-muted-foreground leading-relaxed mb-6">
                         A 3D Animation sequence created as a final project for MAAC using Houdini, Maya, and Redshift.
                         This project focuses on advanced simulation, lighting, and rendering techniques to achieve cinematic visual quality.
                     </p>
 
-                    <div className="grid sm:grid-cols-2 gap-8 mt-12 bg-section/50 p-6 sm:p-8 rounded-xl border border-white/5">
+                    <div className="grid sm:grid-cols-2 gap-8 mt-12 bg-card p-6 sm:p-8 rounded-2xl border border-border shadow-sm">
                         <div>
-                            <h3 className="text-sm font-bold text-white uppercase tracking-widest mb-3">Role</h3>
-                            <ul className="space-y-2 text-sm text-white/70">
+                            <h3 className="text-sm font-bold text-foreground uppercase tracking-widest mb-3">Role</h3>
+                            <ul className="space-y-2 text-sm text-muted-foreground">
                                 <li>3D Generalist</li>
                                 <li>VFX & Simulation</li>
                             </ul>
                         </div>
                         <div>
-                            <h3 className="text-sm font-bold text-white uppercase tracking-widest mb-3">Core Tech Stack</h3>
-                            <ul className="space-y-2 text-sm text-white/70">
-                                <li><strong className="text-white">Maya & Redshift:</strong> Lighting, Shading, and final Render</li>
-                                <li><strong className="text-white">SideFX Houdini:</strong> Vellum, FX Simulations</li>
+                            <h3 className="text-sm font-bold text-foreground uppercase tracking-widest mb-3">Core Tech Stack</h3>
+                            <ul className="space-y-2 text-sm text-muted-foreground">
+                                <li><strong className="text-foreground">Maya & Redshift:</strong> Lighting, Shading, and final Render</li>
+                                <li><strong className="text-foreground">SideFX Houdini:</strong> Vellum, FX Simulations</li>
                             </ul>
                         </div>
                     </div>

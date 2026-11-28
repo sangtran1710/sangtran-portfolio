@@ -61,7 +61,7 @@ export default function ProjectCard({
       <article className="flex h-full flex-col">
         <div
           className={cn(
-            "relative w-full overflow-hidden rounded-xl border border-border/80 bg-section",
+            "media-frame relative w-full overflow-hidden rounded-2xl transition-all duration-300 group-hover:border-foreground/25 group-hover:shadow-[0_18px_44px_-16px_rgba(31,28,24,0.24)]",
             featured ? "aspect-[16/9]" : "aspect-[16/10]"
           )}
         >
@@ -70,13 +70,13 @@ export default function ProjectCard({
             alt={project.title}
             priority={priority}
             className={cn(
-              "object-cover",
+              "object-cover transition-transform duration-500 ease-out group-hover:scale-[1.018]",
               isHovering && videoReady && hasPreviewVideo ? "opacity-0" : "opacity-100"
             )}
             sizes={
               featured
-                ? "(max-width: 1024px) 100vw, 1200px"
-                : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                ? "(max-width: 1024px) 100vw, 960px"
+                : "(max-width: 768px) 100vw, 480px"
             }
           />
 
@@ -98,21 +98,24 @@ export default function ProjectCard({
           )}
         </div>
 
-        <div className="flex flex-1 flex-col pt-4">
-          <h3
-            className={cn(
-              "font-sans font-normal tracking-tight text-white group-hover:underline underline-offset-4",
-              featured ? "text-2xl sm:text-4xl" : "text-xl"
-            )}
-          >
-            {project.title}
-          </h3>
+        <div className="flex flex-1 flex-col pt-3.5">
+          <div className="flex items-baseline justify-between gap-4">
+            <h3
+              className={cn(
+                "font-sans font-medium tracking-[-0.015em] text-foreground decoration-foreground/35 underline-offset-4 group-hover:underline",
+                featured ? "text-[16.5px]" : "text-[15.5px]"
+              )}
+            >
+              {project.title}
+            </h3>
+            <span className="shrink-0 font-sans text-[13px] tabular-nums text-quiet">
+              {project.year}
+            </span>
+          </div>
 
-          <p className="mt-1 text-base font-normal text-foreground [text-wrap:pretty]">
+          <p className="mt-1 text-[13.5px] leading-relaxed text-muted-foreground [text-wrap:pretty]">
             {credit}
           </p>
-
-          <p className="mt-1 text-[13px] text-muted-foreground">{project.year}</p>
         </div>
       </article>
     </Link>

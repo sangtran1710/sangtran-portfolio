@@ -23,12 +23,12 @@ export const metadata: Metadata = {
 
 export default function HistoryBlendsPage() {
     return (
-        <div className="min-h-screen bg-background pt-24 pb-16">
-            <div className="mx-auto max-w-4xl px-6">
+        <div className="min-h-screen bg-background text-foreground pt-24 pb-16">
+            <div className="mx-auto max-w-[960px] px-6 sm:px-8">
                 {/* Back link */}
                 <Link
                     href="/portfolio#rnd"
-                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-white transition-colors mb-8"
+                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
                 >
                     <ArrowLeft className="h-4 w-4" />
                     Back to Experiments
@@ -37,15 +37,15 @@ export default function HistoryBlendsPage() {
                 {/* Header */}
                 <div className="mb-8">
                     <div className="flex flex-wrap gap-2 mb-4">
-                        <Badge variant="secondary" className="bg-teal-500/10 text-teal-400 hover:bg-teal-500/20">
+                        <Badge variant="secondary" className="bg-teal-600/10 text-teal-800 hover:bg-teal-600/20">
                             AI Content Creation
                         </Badge>
-                        <Badge variant="secondary" className="bg-card text-muted-foreground">
+                        <Badge variant="secondary" className="bg-card border border-border text-muted-foreground">
                             Generative Filmmaking
                         </Badge>
                     </div>
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase tracking-[0.1em] text-white mb-4">
-                        History<span className="text-teal-400">Blends</span>
+                    <h1 className="font-sans text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-foreground sm:text-[38px] mb-4">
+                        History<span className="text-teal-700">Blends</span>
                     </h1>
                     <p className="text-muted-foreground text-lg">
                         Directing and producing historical narratives exclusively using
@@ -54,7 +54,7 @@ export default function HistoryBlendsPage() {
                 </div>
 
                 {/* Hero Image / Video */}
-                <div className="relative w-full overflow-hidden rounded-xl bg-background mb-10 border border-white/10"
+                <div className="relative w-full overflow-hidden rounded-2xl bg-[#161514] mb-10 border border-border shadow-lg"
                     style={{ paddingTop: "56.25%" }}>
                     <iframe
                         src="https://www.youtube.com/embed/2xLceh37Gsk?start=259"
@@ -69,7 +69,7 @@ export default function HistoryBlendsPage() {
                     {/* Main content */}
                     <div className="lg:col-span-2 space-y-10">
                         <section>
-                            <h2 className="text-xl font-bold uppercase tracking-wider text-white mb-4">Project Overview</h2>
+                            <h2 className="font-sans text-[20px] font-medium tracking-[-0.02em] text-foreground mb-4">Project Overview</h2>
                             <p className="text-muted-foreground leading-relaxed text-base">
                                 HistoryBlends is an experimental storytelling project exploring end-to-end historical sequence production with Sora, Veo-2, and Midjourney. The goal was to establish a repeatable generative pipeline combining cinematic composition, shot pacing, and voiceover synchronization.
                             </p>
@@ -78,15 +78,15 @@ export default function HistoryBlendsPage() {
                             </p>
                         </section>
 
-                        <Separator className="bg-white/10" />
+                        <Separator className="bg-border" />
 
                         <section>
-                            <h2 className="text-xl font-bold uppercase tracking-wider text-white mb-6">Workflow & Pipeline</h2>
+                            <h2 className="font-sans text-[20px] font-medium tracking-[-0.02em] text-foreground mb-6">Workflow & Pipeline</h2>
 
                             <div className="space-y-8">
-                                <div className="relative pl-6 border-l-2 border-teal-500/30">
+                                <div className="relative pl-6 border-l-2 border-teal-600/30">
                                     <h3 className="text-lg font-semibold text-foreground mb-2 flex items-center gap-2">
-                                        <span className="text-xs font-mono text-teal-400">01</span>
+                                        <span className="text-xs font-mono text-teal-700">01</span>
                                         Script Analysis & Shot Breakdown
                                     </h3>
                                     <p className="text-muted-foreground text-sm leading-relaxed">
@@ -94,9 +94,9 @@ export default function HistoryBlendsPage() {
                                     </p>
                                 </div>
 
-                                <div className="relative pl-6 border-l-2 border-teal-500/30">
+                                <div className="relative pl-6 border-l-2 border-teal-600/30">
                                     <h3 className="text-lg font-semibold text-foreground mb-2 flex items-center gap-2">
-                                        <span className="text-xs font-mono text-teal-400">02</span>
+                                        <span className="text-xs font-mono text-teal-700">02</span>
                                         Concept Direction & Style Bible
                                     </h3>
                                     <p className="text-muted-foreground text-sm leading-relaxed">
@@ -104,9 +104,9 @@ export default function HistoryBlendsPage() {
                                     </p>
                                 </div>
 
-                                <div className="relative pl-6 border-l-2 border-teal-500/30">
+                                <div className="relative pl-6 border-l-2 border-teal-600/30">
                                     <h3 className="text-lg font-semibold text-foreground mb-2 flex items-center gap-2">
-                                        <span className="text-xs font-mono text-teal-400">03</span>
+                                        <span className="text-xs font-mono text-teal-700">03</span>
                                         Generative Motion (Sora & Veo-2)
                                     </h3>
                                     <p className="text-muted-foreground text-sm leading-relaxed">
@@ -114,9 +114,9 @@ export default function HistoryBlendsPage() {
                                     </p>
                                 </div>
 
-                                <div className="relative pl-6 border-l-2 border-teal-500/30">
+                                <div className="relative pl-6 border-l-2 border-teal-600/30">
                                     <h3 className="text-lg font-semibold text-foreground mb-2 flex items-center gap-2">
-                                        <span className="text-xs font-mono text-teal-400">04</span>
+                                        <span className="text-xs font-mono text-teal-700">04</span>
                                         Editorial & Audio Synchronization
                                     </h3>
                                     <p className="text-muted-foreground text-sm leading-relaxed">
@@ -130,7 +130,7 @@ export default function HistoryBlendsPage() {
 
                     {/* Sidebar */}
                     <div className="space-y-6">
-                        <div className="rounded-xl border border-white/10 bg-section/50 p-6">
+                        <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
                             <h3 className="text-xs font-semibold uppercase tracking-widest text-quiet mb-4">
                                 AI Tech Stack
                             </h3>
@@ -143,7 +143,7 @@ export default function HistoryBlendsPage() {
                             </div>
                         </div>
 
-                        <div className="rounded-xl border border-white/10 bg-section/50 p-6 space-y-5">
+                        <div className="rounded-2xl border border-border bg-card p-6 space-y-5 shadow-sm">
                             <div>
                                 <p className="text-xs text-quiet uppercase tracking-widest">Role</p>
                                 <p className="text-sm font-medium text-foreground mt-1">Creator / AI Director</p>
@@ -156,15 +156,15 @@ export default function HistoryBlendsPage() {
 
                             <div>
                                 <p className="text-xs text-quiet uppercase tracking-widest">Status</p>
-                                <p className="text-sm font-medium text-teal-400 mt-1">Ongoing R&D</p>
+                                <p className="text-sm font-medium text-teal-700 mt-1">Ongoing R&D</p>
                             </div>
 
-                            <div className="pt-4 mt-2 border-t border-white/10">
+                            <div className="pt-4 mt-2 border-t border-border">
                                 <a
                                     href="https://www.youtube.com/@HistoryBlends"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-white px-4 py-2 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
+                                    className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
                                 >
                                     Visit Channel
                                 </a>

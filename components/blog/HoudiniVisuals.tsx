@@ -155,8 +155,8 @@ export function TextureGallery({
       {(title || description) && (
         <div className="mb-3">
           {title && (
-            <h3 className="text-sm font-bold text-white mb-0.5 flex items-center gap-2">
-              <Layers className="w-3.5 h-3.5 text-teal-400" />
+            <h3 className="text-sm font-bold text-foreground mb-0.5 flex items-center gap-2">
+              <Layers className="w-3.5 h-3.5 text-[#D15A2A]" />
               {title}
             </h3>
           )}
@@ -179,11 +179,11 @@ export function ProductionNotice({
   children?: React.ReactNode;
 }) {
   return (
-    <aside className="my-6 rounded-lg border border-[#364156] bg-[#161a23] px-4 py-3 text-xs text-slate-400">
-      <div className="leading-relaxed text-slate-400">
+    <aside className="my-6 rounded-xl border border-border bg-section px-5 py-3.5 text-xs text-muted-foreground">
+      <div className="leading-relaxed text-muted-foreground [&_strong]:font-medium [&_strong]:text-foreground">
         {children || (
           <span>
-            <strong className="text-white font-medium">Production note:</strong> Offline Houdini workflows only. No proprietary engine captures or tools are shown.
+            <strong className="font-medium text-foreground">Production note:</strong> Offline Houdini workflows only. No proprietary engine captures or tools are shown.
           </span>
         )}
       </div>

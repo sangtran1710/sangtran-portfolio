@@ -8,26 +8,27 @@ export default function ExperienceTimeline() {
   const experiences = getLocalizedExperiences(locale);
 
   return (
-    <ol className="divide-y divide-border/60 border-y border-border/60">
+    <ol className="space-y-7">
       {experiences.map((exp, i) => (
-        <li key={i} className="py-6 first:pt-5 last:pb-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-              <h3 className="text-base font-medium text-white">{exp.role}</h3>
-              <span className="text-sm text-muted-foreground">· {exp.company}</span>
-            </div>
-            <span className="text-[13px] font-sans text-muted-foreground">
-              {exp.duration}
-            </span>
+        <li key={i} className="grid grid-cols-1 gap-1.5 sm:grid-cols-[156px_minmax(0,1fr)] sm:gap-8">
+          <span className="font-sans text-[13px] tabular-nums text-quiet sm:pt-0.5">
+            {exp.duration.replace(" - ", " · ")}
+          </span>
+
+          <div>
+            <h3 className="text-[15.5px] font-medium text-foreground">
+              {exp.role}{" "}
+              <span className="font-normal text-muted-foreground">at {exp.company}</span>
+            </h3>
+
+            <p className="mt-1.5 max-w-[60ch] text-[14px] leading-[1.65] text-muted-foreground [text-wrap:pretty]">
+              {exp.responsibilities[0]}
+            </p>
+
+            <p className="mt-2 text-[12.5px] text-quiet">
+              {exp.technologies.split(", ").join(" · ")}
+            </p>
           </div>
-
-          <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
-            {exp.responsibilities[0]}
-          </p>
-
-          <p className="mt-2 text-[13px] font-sans text-muted-foreground/80">
-            {exp.technologies}
-          </p>
         </li>
       ))}
     </ol>

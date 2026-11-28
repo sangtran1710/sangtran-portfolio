@@ -8,31 +8,31 @@ export default function QualityGatePreview() {
   const [mode, setMode] = useState<"blocked" | "ready">("blocked");
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-section">
+    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
       {/* Tab Header Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-card px-5 py-4 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-section/60 px-5 py-4 sm:px-6">
         <div className="flex items-center gap-2">
           {mode === "blocked" ? (
-            <ShieldAlert className="h-5 w-5 text-rose-400" />
+            <ShieldAlert className="h-5 w-5 text-rose-700" />
           ) : (
-            <ShieldCheck className="h-5 w-5 text-emerald-400" />
+            <ShieldCheck className="h-5 w-5 text-emerald-700" />
           )}
-          <span className="font-sans text-lg font-medium text-white">
+          <span className="font-sans text-lg font-medium text-foreground">
             Interactive Asset QC Check
           </span>
         </div>
 
-        <div className="inline-flex rounded-lg border border-border bg-section p-1">
+        <div className="inline-flex rounded-lg border border-border bg-background p-1">
           <button
             type="button"
             onClick={() => setMode("blocked")}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold tracking-normal transition-all ${
               mode === "blocked"
-                ? "bg-rose-950/80 text-rose-300 border border-rose-500/40 shadow-sm"
-                : "text-muted-foreground hover:text-white"
+                ? "bg-rose-100 text-rose-900 border border-rose-300 shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <AlertOctagon className="h-3.5 w-3.5 text-rose-400" />
+            <AlertOctagon className="h-3.5 w-3.5 text-rose-700" />
             Errors Found (Blocked)
           </button>
           <button
@@ -40,18 +40,18 @@ export default function QualityGatePreview() {
             onClick={() => setMode("ready")}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold tracking-normal transition-all ${
               mode === "ready"
-                ? "bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 shadow-sm"
-                : "text-muted-foreground hover:text-white"
+                ? "bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
             All Passed (Ready)
           </button>
         </div>
       </div>
 
       {/* Screen Preview */}
-      <div className="relative aspect-[16/9] w-full bg-section">
+      <div className="relative aspect-[16/9] w-full bg-[#161514]">
         <Image
           src={
             mode === "blocked"
@@ -73,25 +73,25 @@ export default function QualityGatePreview() {
       <div className="border-t border-border bg-card p-5 sm:p-6">
         {mode === "blocked" ? (
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-rose-400 text-xs font-semibold tracking-normal">
-              <span className="h-2 w-2 rounded-full bg-rose-500 animate-pulse" />
+            <div className="flex items-center gap-2 text-rose-700 text-xs font-semibold tracking-normal">
+              <span className="h-2 w-2 rounded-full bg-rose-600 animate-pulse" />
               Status: 1 Error, 1 Warning | Submission Locked
             </div>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              The automated scan flagged a disallowed <code className="text-rose-300 bg-rose-950/60 px-1 py-0.5 rounded">_vfx</code> substring 
-              in <code className="text-foreground">fire_pillar_vfx</code>, and marked particle capacity at <code className="text-amber-300 bg-amber-950/60 px-1 py-0.5 rounded">RISK (&gt;30k budget)</code>.
+              The automated scan flagged a disallowed <code className="text-rose-800 bg-rose-100 border border-rose-200 px-1.5 py-0.5 rounded">_vfx</code> substring 
+              in <code className="text-foreground font-medium">fire_pillar_vfx</code>, and marked particle capacity at <code className="text-amber-900 bg-amber-100 border border-amber-200 px-1.5 py-0.5 rounded">RISK (&gt;30k budget)</code>.
               The tool locks the changelist creation button until naming errors are resolved, preventing bad commits from reaching the Perforce mainline.
             </p>
           </div>
         ) : (
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-emerald-400 text-xs font-semibold tracking-normal">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold tracking-normal">
+              <span className="h-2 w-2 rounded-full bg-emerald-600" />
               Status: Ready | All Checks Passed
             </div>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              All 8 naming conventions, required <code className="text-emerald-300 bg-emerald-950/60 px-1 py-0.5 rounded">.thumbnail</code> presence, 
-              parent <code className="text-emerald-300 bg-emerald-950/60 px-1 py-0.5 rounded">.assetkit</code> hierarchy, and particle count budgets 
+              All 8 naming conventions, required <code className="text-emerald-900 bg-emerald-100 border border-emerald-200 px-1.5 py-0.5 rounded">.thumbnail</code> presence, 
+              parent <code className="text-emerald-900 bg-emerald-100 border border-emerald-200 px-1.5 py-0.5 rounded">.assetkit</code> hierarchy, and particle count budgets 
               are verified. The changelist staging action unlocks and pre-formats the dual-format commit description automatically.
             </p>
           </div>

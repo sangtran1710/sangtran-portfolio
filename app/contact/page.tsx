@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact Henry Tran — Senior VFX Artist",
+    title: "Contact Henry Tran · Senior VFX Artist",
     description:
       "Get in touch with Henry Tran for Senior VFX Artist roles, technical art consulting, and production collaboration.",
     url: "/contact",
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
         url: "/images/og-main.jpg",
         width: 1200,
         height: 630,
-        alt: "Contact Henry Tran — Senior VFX Artist",
+        alt: "Contact Henry Tran · Senior VFX Artist",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Henry Tran — Senior VFX Artist",
+    title: "Contact Henry Tran · Senior VFX Artist",
     description:
       "Get in touch with Henry Tran for Senior VFX Artist roles, technical art consulting, and production collaboration.",
     images: ["/images/og-main.jpg"],

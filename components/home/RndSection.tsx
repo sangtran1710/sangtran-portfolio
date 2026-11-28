@@ -21,7 +21,7 @@ function Thumbnail({ project, sizes }: { project: RndProject; sizes: string }) {
 
   if (broken) {
     return (
-      <div className="absolute inset-0 flex flex-col items-center justify-center bg-card/80 text-white/20">
+      <div className="absolute inset-0 flex flex-col items-center justify-center bg-card/80 text-muted-foreground/60">
         <ImageOff className="h-8 w-8 mb-1" />
         <span className="text-xs tracking-normal">{project.title}</span>
       </div>
@@ -32,7 +32,7 @@ function Thumbnail({ project, sizes }: { project: RndProject; sizes: string }) {
     return (
       <video
         src={mediaUrl(src)}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+        className="absolute inset-0 h-full w-full object-cover"
         muted
         playsInline
         preload="metadata"
@@ -46,7 +46,7 @@ function Thumbnail({ project, sizes }: { project: RndProject; sizes: string }) {
       <img
         src={src}
         alt={project.title}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+        className="absolute inset-0 h-full w-full object-cover"
         loading="lazy"
         onError={onError}
       />
@@ -57,7 +57,7 @@ function Thumbnail({ project, sizes }: { project: RndProject; sizes: string }) {
       src={src}
       alt={project.title}
       fill
-      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+      className="object-cover"
       sizes={sizes}
       onError={onError}
     />
@@ -148,8 +148,8 @@ export default function RndSection() {
   }, []);
 
   return (
-    <div ref={sectionRef as unknown as React.RefObject<HTMLDivElement>} className="relative w-full pt-4 pb-16">
-      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <div ref={sectionRef as unknown as React.RefObject<HTMLDivElement>} className="relative w-full pt-2 pb-12">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {technicalProjects.map((project, i) => (
           <CardLink
             key={project.title}
@@ -160,15 +160,15 @@ export default function RndSection() {
             style={{ transitionDelay: inView ? `${i * 0.05}s` : "0s" }}
           >
             <article className="flex h-full flex-col">
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border/80 bg-section">
-                <Thumbnail project={project} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+              <div className="media-frame relative aspect-video w-full overflow-hidden rounded-2xl transition-colors duration-200 group-hover:border-foreground/25">
+                <Thumbnail project={project} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px" />
               </div>
 
-              <div className="flex flex-1 flex-col pt-3.5">
-                <h3 className="text-base font-normal tracking-tight text-white group-hover:underline underline-offset-4 line-clamp-1">
+              <div className="flex flex-1 flex-col pt-3">
+                <h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground decoration-foreground/35 underline-offset-4 group-hover:underline line-clamp-1">
                   {project.title}
                 </h3>
-                <p className="mt-1 text-[13px] font-sans text-muted-foreground">
+                <p className="mt-0.5 font-sans text-[13px] text-muted-foreground">
                   {project.category}
                 </p>
               </div>
@@ -178,11 +178,11 @@ export default function RndSection() {
       </div>
 
       {archiveProjects.length > 0 && (
-        <div className="mt-14 pt-8">
+        <div className="mt-12 pt-6">
           <button
             type="button"
             onClick={() => setIsArchiveOpen((prev) => !prev)}
-            className="inline-flex min-h-11 items-center text-base text-muted-foreground underline-offset-4 transition-colors hover:text-white hover:underline"
+            className="inline-flex min-h-11 items-center text-[13.5px] text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
           >
             {isVi
               ? (isArchiveOpen ? "Thu gọn lưu trữ" : `Xem dự án trước đây (${archiveProjects.length})`)
@@ -199,7 +199,7 @@ export default function RndSection() {
               transition={{ duration: reducedMotion ? 0 : 0.2, ease: "easeOut" }}
               className="overflow-hidden"
             >
-            <div className="pt-8 grid gap-6 grid-cols-1 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="pt-6 grid gap-6 grid-cols-1 sm:grid-cols-3 lg:grid-cols-4">
               {archiveProjects.map((project) => (
                 <CardLink
                   key={project.title}
@@ -207,14 +207,14 @@ export default function RndSection() {
                   className="group block"
                 >
                   <article className="flex flex-col">
-                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border/80 bg-section">
-                      <Thumbnail project={project} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" />
+                    <div className="media-frame relative aspect-video w-full overflow-hidden rounded-xl transition-colors duration-200 group-hover:border-foreground/25">
+                      <Thumbnail project={project} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 240px" />
                     </div>
-                    <div className="pt-2">
-                      <h4 className="text-[13px] font-normal text-white group-hover:underline underline-offset-4 line-clamp-1">
+                    <div className="pt-2.5">
+                      <h4 className="text-[13.5px] font-medium text-foreground decoration-foreground/35 underline-offset-4 group-hover:underline line-clamp-1">
                         {project.title}
                       </h4>
-                      <p className="mt-0.5 text-[13px] font-sans text-muted-foreground">
+                      <p className="mt-0.5 font-sans text-[12.5px] tabular-nums text-muted-foreground">
                         {project.year || "Archive"}
                       </p>
                     </div>

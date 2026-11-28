@@ -150,12 +150,12 @@ export default function ShowreelPageClient() {
   const activeIndex = getActiveShotIndex();
 
   return (
-    <div className="relative min-h-screen bg-background pt-32 pb-20 text-white">
-      <div className="relative z-10 mx-auto max-w-5xl px-6 sm:px-8">
+    <div className="relative min-h-screen bg-background pt-28 pb-20 text-foreground">
+      <div className="relative z-10 mx-auto max-w-[960px] px-6 sm:px-8">
         <div className="mb-6 flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-sans text-muted-foreground underline-offset-4 hover:text-white hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-sans text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {copy.common.backToHome}
@@ -165,24 +165,24 @@ export default function ShowreelPageClient() {
             href={HERO.showreelYoutube}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-sans text-muted-foreground underline-offset-4 hover:text-white hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-sans text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
-            <Youtube className="h-3.5 w-3.5 text-red-400" />
+            <Youtube className="h-3.5 w-3.5" />
             <span>YouTube 4K</span>
           </a>
         </div>
 
         <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-          <h1 className="font-sans text-4xl font-normal tracking-tight text-white">
+          <h1 className="font-sans text-[26px] font-medium tracking-[-0.02em] text-foreground sm:text-[32px]">
             VFX Showreel
           </h1>
-          <span className="text-[13px] font-sans text-muted-foreground">
+          <span className="text-[13px] font-sans tabular-nums text-muted-foreground">
             00:41 · 720p 30FPS (4K on YouTube)
           </span>
         </div>
 
         <div className="relative mb-8">
-          <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-section">
+          <div className="media-frame relative aspect-video w-full overflow-hidden rounded-2xl">
             {hasError ? (
               <div className="flex h-full flex-col items-center justify-center p-6 text-center">
                 <p className="mb-4 text-base text-muted-foreground">
@@ -246,8 +246,8 @@ export default function ShowreelPageClient() {
                     />
                     <div className="absolute inset-0 bg-black/25 transition-colors group-hover/poster:bg-black/35" />
 
-                    <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-md bg-primary text-background transition-colors group-hover/poster:bg-primary-hover">
-                      <Play className="ml-0.5 h-7 w-7 fill-current" />
+                    <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-foreground text-background shadow-md transition-transform group-hover/poster:scale-[1.03]">
+                      <Play className="ml-0.5 h-6 w-6 fill-current" />
                     </div>
                   </button>
                 )}
@@ -266,13 +266,13 @@ export default function ShowreelPageClient() {
                 type="button"
                 onClick={() => seekTo(shot.time)}
                 className={cn(
-                  "group relative flex flex-col overflow-hidden rounded-md border text-left transition-colors duration-200",
+                  "surface-card group relative flex flex-col overflow-hidden rounded-xl text-left transition-colors duration-200",
                   isActive
-                    ? "border-primary bg-card"
-                    : "border-border/70 bg-section/70 hover:border-slate-500 hover:bg-card"
+                    ? "ring-2 ring-foreground/40"
+                    : "hover:border-border-hover"
                 )}
               >
-                <div className="relative aspect-video w-full overflow-hidden bg-black/40">
+                <div className="relative aspect-video w-full overflow-hidden bg-black/80">
                   <Image
                     src={shot.thumbnail}
                     alt={shot.title}
@@ -280,17 +280,17 @@ export default function ShowreelPageClient() {
                     className="object-cover"
                     sizes="(max-width: 640px) 50vw, 25vw"
                   />
-                  <div className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 text-[13px] font-sans text-foreground">
-                    <Play className="h-2.5 w-2.5 fill-current text-primary" />
+                  <div className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 text-[12px] font-sans tabular-nums text-white">
+                    <Play className="h-2.5 w-2.5 fill-current text-white" />
                     <span>{shot.timecode}</span>
                   </div>
                 </div>
 
                 <div className="p-2.5">
-                  <p className="truncate text-[13px] font-medium text-white">
+                  <p className="truncate text-[13px] font-medium text-foreground">
                     {shot.title}
                   </p>
-                  <p className="mt-0.5 truncate text-[13px] font-sans text-muted-foreground">
+                  <p className="mt-0.5 truncate text-[12.5px] font-sans text-muted-foreground">
                     {shot.client}
                   </p>
                 </div>
@@ -301,7 +301,7 @@ export default function ShowreelPageClient() {
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-[13px] text-muted-foreground">
           <Link
             href="/portfolio"
-            className="inline-flex min-h-11 items-center gap-1.5 font-sans text-[13px] text-white underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 font-sans text-[13px] text-foreground underline-offset-4 hover:underline"
           >
             Selected work →
           </Link>
