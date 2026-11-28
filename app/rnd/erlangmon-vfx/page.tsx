@@ -52,32 +52,25 @@ export default function ErlangmonVfxPage() {
           Back to experiments
         </Link>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
+        <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-end">
           <div>
-            <p className="text-sm text-primary">Personal VFX study, 2026</p>
-            <h1 className="mt-3 max-w-4xl font-kanit text-5xl font-light leading-none sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-4xl font-sans text-4xl font-normal tracking-tight text-white sm:text-6xl lg:text-7xl">
               Erlangmon VFX
             </h1>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Personal VFX study · 2026 · {facts.map((fact) => fact.value).join(" · ")}
+            </p>
           </div>
-          <p className="max-w-xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
+          <p className="max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             A compact character-effects package built around clear combat timing,
             reusable materials, and a mobile-friendly render budget.
           </p>
         </div>
-
-        <dl className="mt-12 grid border-y border-border sm:grid-cols-3">
-          {facts.map((fact) => (
-            <div key={fact.label} className="py-5 sm:border-r sm:border-border sm:px-6 sm:first:pl-0 sm:last:border-r-0">
-              <dt className="text-xs text-white/45">{fact.label}</dt>
-              <dd className="mt-1 text-sm text-white/85">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
       </header>
 
       <section aria-label="Erlangmon VFX showcase" className="mx-auto max-w-7xl px-6 pb-20 lg:px-10">
         <video
-          className="aspect-video w-full rounded-md border border-border bg-section object-cover"
+          className="aspect-video w-full rounded-xl border border-border bg-section object-cover"
           controls
           playsInline
           preload="metadata"
@@ -99,29 +92,29 @@ export default function ErlangmonVfxPage() {
         </div>
       </section>
 
-      <section className="bg-[#f4f5f6] text-[#14181d]">
+      <section className="border-t border-border bg-section text-white">
         <div className="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-10">
           <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
-            <h2 className="font-kanit text-3xl font-light leading-tight sm:text-4xl">What I built</h2>
-            <p className="max-w-2xl text-base leading-8 text-black/65 sm:text-lg">
+            <h2 className="font-sans text-3xl font-normal tracking-tight leading-tight sm:text-4xl">What I built</h2>
+            <p className="max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
               I treated the brief as a small production pipeline rather than a single effect.
               The result combines three readable VFX systems with a shared shading setup and
               timing controls that can be tuned without rebuilding each variant.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-10 border-t border-black/15 pt-10 md:grid-cols-3">
+          <div className="mt-14 grid gap-10 border-t border-border/60 pt-10 md:grid-cols-3">
             {systems.map((system) => (
               <div key={system.title}>
-                <h3 className="font-kanit text-2xl font-light">{system.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-black/60">{system.body}</p>
+                <h3 className="font-sans text-xl font-normal text-white">{system.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{system.body}</p>
               </div>
             ))}
           </div>
 
           <div className="mt-16 grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
             <figure>
-              <div className="relative aspect-[807/659] overflow-hidden rounded-md bg-stone-200">
+              <div className="relative aspect-[807/659] overflow-hidden rounded-xl border border-border/70 bg-background">
                 <Image
                   src="/projects/erlangmon-vfx/cel-shading.webp"
                   alt="Erlangmon character with blue cel shading and Fresnel rim light"
@@ -132,13 +125,13 @@ export default function ErlangmonVfxPage() {
                   sizes="(max-width: 1024px) 100vw, 62vw"
                 />
               </div>
-              <figcaption className="mt-3 text-sm text-black/50">
+              <figcaption className="mt-3 text-sm text-muted-foreground">
                 Character look development using the shared unlit material.
               </figcaption>
             </figure>
 
             <figure>
-              <div className="relative aspect-[686/680] overflow-hidden rounded-md bg-stone-200">
+              <div className="relative aspect-[686/680] overflow-hidden rounded-xl border border-border/70 bg-background">
                 <Image
                   src="/projects/erlangmon-vfx/buff-aura.webp"
                   alt="Erlangmon character standing inside cyan buff rings"
@@ -149,7 +142,7 @@ export default function ErlangmonVfxPage() {
                   sizes="(max-width: 1024px) 100vw, 38vw"
                 />
               </div>
-              <figcaption className="mt-3 text-sm text-black/50">
+              <figcaption className="mt-3 text-sm text-muted-foreground">
                 The buff stays low and open around the character silhouette.
               </figcaption>
             </figure>
@@ -160,14 +153,14 @@ export default function ErlangmonVfxPage() {
       <section className="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
           <div>
-            <h2 className="font-kanit text-3xl font-light leading-tight sm:text-4xl">
+            <h2 className="font-sans text-3xl font-normal tracking-tight leading-tight sm:text-4xl">
               Technical decisions
             </h2>
           </div>
           <div className="space-y-10">
             <div>
               <h3 className="text-lg font-medium">One control path for timing and color</h3>
-              <p className="mt-3 max-w-2xl leading-7 text-white/60">
+              <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
                 Slash variants share a global color curve, while gameplay timing offsets the
                 attack effects by 1.31 seconds to meet the animation contact point. Buff effects
                 remain immediate, so each gameplay event keeps its intended response.
@@ -175,7 +168,7 @@ export default function ErlangmonVfxPage() {
             </div>
             <div className="border-t border-border pt-10">
               <h3 className="text-lg font-medium">Mobile-aware geometry and overdraw</h3>
-              <p className="mt-3 max-w-2xl leading-7 text-white/60">
+              <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
                 Tight slash and ring meshes reduce unused translucent coverage. I checked the
                 result with Unreal&apos;s Shader Complexity and Overdraw views, then kept the effect
                 layers focused on the silhouette and impact frames that matter most.
@@ -186,7 +179,7 @@ export default function ErlangmonVfxPage() {
 
         <div className="mt-16 grid gap-5 lg:grid-cols-2">
           <figure>
-            <div className="relative aspect-[1898/1023] overflow-hidden rounded-md border border-border bg-section">
+            <div className="relative aspect-[1898/1023] overflow-hidden rounded-xl border border-border bg-section">
               <Image
                 src="/projects/erlangmon-vfx/material-graph.webp"
                 alt="Unreal Engine material graph used for Erlangmon VFX"
@@ -196,11 +189,11 @@ export default function ErlangmonVfxPage() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
-            <figcaption className="mt-3 text-sm text-white/45">Shared material controls.</figcaption>
+            <figcaption className="mt-3 text-sm text-muted-foreground">Shared material controls.</figcaption>
           </figure>
 
           <figure>
-            <div className="relative aspect-[1904/926] overflow-hidden rounded-md border border-border bg-section">
+            <div className="relative aspect-[1904/926] overflow-hidden rounded-xl border border-border bg-section">
               <Image
                 src="/projects/erlangmon-vfx/niagara-system.webp"
                 alt="Unreal Engine Niagara system for the Erlangmon effect"
@@ -210,15 +203,15 @@ export default function ErlangmonVfxPage() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
-            <figcaption className="mt-3 text-sm text-white/45">Niagara system assembly.</figcaption>
+            <figcaption className="mt-3 text-sm text-muted-foreground">Niagara system assembly.</figcaption>
           </figure>
         </div>
       </section>
 
       <section className="border-t border-border bg-section">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 py-20 sm:py-24 lg:grid-cols-[0.7fr_1.3fr] lg:px-10">
-          <h2 className="font-kanit text-3xl font-light leading-tight sm:text-4xl">Next pass</h2>
-          <p className="max-w-2xl text-base leading-8 text-white/60 sm:text-lg">
+          <h2 className="font-sans text-3xl font-normal tracking-tight leading-tight sm:text-4xl">Next pass</h2>
+          <p className="max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
             I would push the electricity around the spear tip, test cheaper blend modes where
             the silhouette allows it, and give the final color and timing curves one more polish
             pass. Those changes would add energy without making the effect busier.

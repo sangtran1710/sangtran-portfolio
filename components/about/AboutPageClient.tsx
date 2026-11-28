@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AboutDetails from "@/components/about/AboutDetails";
-import AboutHeroBackground from "@/components/about/AboutHeroBackground";
 import { SOCIALS } from "@/data/portfolio";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import {
@@ -66,8 +65,6 @@ export default function AboutPageClient() {
   return (
     <div className="min-h-screen bg-background pt-32 text-white">
       <div ref={heroRef} className="relative overflow-hidden pb-16">
-        <AboutHeroBackground />
-
         <div className="relative z-10 mx-auto max-w-6xl px-6">
           <Link
             href="/"
@@ -82,15 +79,19 @@ export default function AboutPageClient() {
               className="relative mx-auto lg:mx-0 will-change-transform"
               style={!prefersReducedMotion ? { y: avatarY } : undefined}
             >
-              <div className="relative h-64 w-64 overflow-hidden rounded-xl bg-section sm:h-72 sm:w-72 lg:h-80 lg:w-75">
+              <div className="relative h-64 w-64 overflow-hidden rounded-xl border border-white/10 bg-section sm:h-72 sm:w-72 lg:h-80 lg:w-75">
                 <Image
                   src={about.portraitImage || "/images/Portrait/avatar.webp"}
                   alt="Henry Tran"
                   fill
                   unoptimized
                   priority
-                  className="object-cover object-[center_38%]"
+                  className="object-cover object-[center_38%] brightness-[0.92] contrast-[1.04] saturate-[0.94]"
                   sizes="(max-width: 640px) 256px, (max-width: 1024px) 288px, 300px"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-background/20"
                 />
               </div>
             </motion.div>

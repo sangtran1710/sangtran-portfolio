@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Play, Sparkles, Layers, Cpu, Flame, Video } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import ProjectVideo from "@/components/projects/ProjectVideo";
 import BreakdownMedia from "@/components/projects/BreakdownMedia";
 import { PROJECTS, getProjectByline } from "@/data/portfolio";
@@ -123,39 +122,11 @@ export default function ProjectDetailPage({ params }: Props) {
           <div className="flex items-center justify-between mb-8">
             <Link
               href="/portfolio"
-              className="group inline-flex items-center gap-2 text-xs font-sans tracking-normal text-muted-foreground hover:text-white transition-colors"
+              className="group inline-flex min-h-11 items-center gap-2 text-xs font-sans tracking-normal text-muted-foreground hover:text-white transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
               All Work
             </Link>
-            {project.mobyGamesUrl && (
-              <a
-                href={project.mobyGamesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-sans text-primary hover:text-white hover:underline underline-offset-4 transition-colors"
-              >
-                MobyGames Credit
-              </a>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            {project.categories.map((cat) => (
-              <Badge key={cat} variant="secondary" className="bg-white/10 text-white text-[11px] font-sans border-0">
-                {CATEGORY_LABELS[cat] ?? cat}
-              </Badge>
-            ))}
-            {project.engine && (
-              <Badge variant="outline" className="border-primary/40 text-primary text-[11px] font-sans">
-                {project.engine}
-              </Badge>
-            )}
-            {project.platform && (
-              <Badge variant="outline" className="border-white/20 text-muted-foreground text-[11px] font-sans">
-                {project.platform}
-              </Badge>
-            )}
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-sans font-extrabold tracking-tight text-white mb-3">
@@ -164,6 +135,16 @@ export default function ProjectDetailPage({ params }: Props) {
 
           <p className="text-sm sm:text-base text-muted-foreground font-light">
             {getProjectByline(project)} · {project.duration ?? project.year}
+          </p>
+
+          <p className="mt-2 text-[13px] font-sans text-muted-foreground/80">
+            {[
+              ...project.categories.map((cat) => CATEGORY_LABELS[cat] ?? cat),
+              project.engine,
+              project.platform,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
 
           <p className="max-w-2xl text-sm sm:text-base text-neutral-300 font-light leading-relaxed mt-6">
@@ -178,7 +159,7 @@ export default function ProjectDetailPage({ params }: Props) {
                 href={project.mobyGamesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-primary/50 bg-primary/10 px-4 py-2 text-xs font-sans font-medium text-white hover:bg-primary/20 hover:border-primary transition-all shadow-sm"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-section px-4 py-2 text-xs font-sans font-medium text-white hover:border-primary/60 hover:text-primary transition-colors"
               >
                 <span>Verified Game Credit on MobyGames</span>
               </a>
@@ -514,55 +495,27 @@ export default function ProjectDetailPage({ params }: Props) {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 mb-6 flex items-center justify-between">
         <Link
           href="/portfolio"
-          className="group inline-flex items-center gap-2 text-xs font-sans tracking-normal text-muted-foreground hover:text-white transition-colors"
+          className="group inline-flex min-h-11 items-center gap-2 text-xs font-sans tracking-normal text-muted-foreground hover:text-white transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
           All Work
         </Link>
-        <div className="flex items-center gap-4">
-          {project.mobyGamesUrl && (
-            <a
-              href={project.mobyGamesUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-sans text-primary hover:text-white hover:underline underline-offset-4 transition-colors"
-            >
-              MobyGames Credit
-            </a>
-          )}
-          {project.steamUrl && (
+        {project.steamUrl && (
+          <div className="flex items-center gap-4">
             <a
               href={project.steamUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-sans text-muted-foreground hover:text-white hover:underline underline-offset-4 transition-colors"
+              className="inline-flex min-h-11 items-center gap-1 text-xs font-sans text-muted-foreground hover:text-white hover:underline underline-offset-4 transition-colors"
             >
               Official Store
             </a>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       {/* 2. EDITORIAL HERO HEADER */}
-      <header className="mx-auto max-w-6xl px-6 pt-10 pb-12 sm:pt-16 sm:pb-16 text-center">
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
-          {project.categories.map((cat) => (
-            <Badge key={cat} variant="secondary" className="bg-white/10 text-white text-[11px] font-sans border-0">
-              {CATEGORY_LABELS[cat] ?? cat}
-            </Badge>
-          ))}
-          {project.engine && (
-            <Badge variant="outline" className="border-primary/40 text-primary text-[11px] font-sans">
-              {project.engine}
-            </Badge>
-          )}
-          {project.platform && (
-            <Badge variant="outline" className="border-white/20 text-muted-foreground text-[11px] font-sans">
-              {project.platform}
-            </Badge>
-          )}
-        </div>
-
+      <header className="mx-auto max-w-6xl px-6 pt-10 pb-12 sm:pt-16 sm:pb-16">
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-sans font-extrabold tracking-tight text-white mb-3">
           {project.title}
         </h1>
@@ -571,19 +524,29 @@ export default function ProjectDetailPage({ params }: Props) {
           {getProjectByline(project)} · {project.duration ?? project.year}
         </p>
 
+        <p className="mt-2 text-[13px] font-sans text-muted-foreground/80">
+          {[
+            ...project.categories.map((cat) => CATEGORY_LABELS[cat] ?? cat),
+            project.engine,
+            project.platform,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+
         {(project.description || project.workSummary) && (
-          <p className="max-w-2xl mx-auto text-sm sm:text-base text-neutral-300 font-light leading-relaxed mt-6">
+          <p className="max-w-2xl text-sm sm:text-base text-neutral-300 font-light leading-relaxed mt-6">
             {project.description || project.workSummary}
           </p>
         )}
 
         {project.mobyGamesUrl && (
-          <div className="mt-6 flex justify-center">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href={project.mobyGamesUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-primary/50 bg-primary/10 px-4 py-2 text-xs font-sans font-medium text-white hover:bg-primary/20 hover:border-primary transition-all shadow-sm"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-section px-4 py-2 text-xs font-sans font-medium text-white hover:border-primary/60 hover:text-primary transition-colors"
             >
               <span>Verified Game Credit on MobyGames</span>
             </a>

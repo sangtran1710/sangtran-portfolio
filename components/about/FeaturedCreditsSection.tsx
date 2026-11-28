@@ -20,17 +20,14 @@ export default function FeaturedCreditsSection() {
       </p>
 
       {/* Official MobyGames Verified Profile Card */}
-      <div className="mb-10 overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-r from-section via-section/90 to-section/80 p-6 sm:p-8 shadow-lg">
+      <div className="mb-10 overflow-hidden rounded-xl border border-border bg-section p-6 sm:p-8">
         <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:items-center">
           <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 font-sans text-xs font-medium text-primary">
-                MobyGames
-              </span>
-              <span className="font-sans text-xs text-muted-foreground">Moby ID: 1553845</span>
-            </div>
+            <p className="font-sans text-[13px] text-muted-foreground">
+              MobyGames · ID 1553845
+            </p>
 
-            <h3 className="mt-3 font-sans text-2xl font-normal tracking-tight text-white sm:text-3xl">
+            <h3 className="mt-2 font-sans text-2xl font-normal tracking-tight text-white sm:text-3xl">
               Tran Minh Sang · Game credits
             </h3>
 
@@ -40,16 +37,14 @@ export default function FeaturedCreditsSection() {
                 : "Find my game credits on MobyGames under Tran Minh Sang."}
             </p>
 
-            <ul className="mt-4 space-y-1.5 text-xs sm:text-sm text-foreground">
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+            <ul className="mt-4 divide-y divide-border/50 border-y border-border/50 text-xs sm:text-sm text-foreground">
+              <li className="flex items-baseline justify-between gap-4 py-2.5">
                 <span className="font-medium text-white">Marvel&apos;s Wolverine</span>
-                <span className="text-muted-foreground">(2026) · Senior VFX Artists</span>
+                <span className="text-muted-foreground">Senior VFX Artists · 2026</span>
               </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              <li className="flex items-baseline justify-between gap-4 py-2.5">
                 <span className="font-medium text-white">Marvel&apos;s Spider-Man 2</span>
-                <span className="text-muted-foreground">(2023) · FX Artists</span>
+                <span className="text-muted-foreground">FX Artists · 2023</span>
               </li>
             </ul>
 
@@ -58,20 +53,24 @@ export default function FeaturedCreditsSection() {
                 href="https://www.mobygames.com/person/1553845/tran-minh-sang/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2.5 text-xs sm:text-sm font-medium text-background transition-colors hover:bg-white"
+                className="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-background px-4 py-2 text-xs sm:text-sm font-medium text-white transition-colors hover:border-primary/60 hover:text-primary"
               >
                 <span>{locale === "vi" ? "Mở hồ sơ trên MobyGames" : "View MobyGames profile"}</span>
               </a>
             </div>
           </div>
 
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border/80 bg-background/50 shadow-inner group">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border/80 bg-background">
             <Image
               src="/images/achivements/mobygames-profile.webp"
               alt="MobyGames Verified Profile — Tran Minh Sang"
               fill
-              className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+              className="object-cover object-top brightness-[0.82] contrast-[1.04] saturate-[0.9]"
               sizes="(max-width: 1024px) 100vw, 320px"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-background/20 ring-1 ring-inset ring-white/10"
             />
           </div>
         </div>
@@ -80,13 +79,13 @@ export default function FeaturedCreditsSection() {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {credits.map((item, index) => (
           <div key={`${item.image}-${index}`}>
-            <article className="overflow-hidden rounded-xl border border-border bg-section transition-colors duration-200 hover:border-primary/60">
-              <div className="relative aspect-[3/4] border-b border-border bg-background">
+            <article className="overflow-hidden rounded-xl border border-border/70 bg-section">
+              <div className="relative aspect-[3/4] border-b border-border/70 bg-background">
                 <Image
                   src={item.image}
                   alt={item.title ?? "Credit"}
                   fill
-                  className="object-contain"
+                  className="object-contain brightness-[0.93]"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
               </div>

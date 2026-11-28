@@ -24,18 +24,24 @@ export default function ProfileSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           {/* Left: Portrait + concise bio */}
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-            <div className="relative mx-auto sm:mx-0 aspect-[4/5] w-40 sm:w-44 shrink-0 overflow-hidden rounded-xl bg-section">
+            <div className="relative mx-auto sm:mx-0 aspect-[4/5] w-40 sm:w-44 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-section">
               {!avatarError ? (
-                <Image
-                  src={profile.portraitImage}
-                  alt="Henry Tran"
-                  fill
-                  unoptimized
-                  priority
-                  sizes="176px"
-                  className="object-cover object-center"
-                  onError={() => setAvatarError(true)}
-                />
+                <>
+                  <Image
+                    src={profile.portraitImage}
+                    alt="Henry Tran"
+                    fill
+                    unoptimized
+                    priority
+                    sizes="176px"
+                    className="object-cover object-center brightness-[0.92] contrast-[1.04] saturate-[0.94]"
+                    onError={() => setAvatarError(true)}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-background/20"
+                  />
+                </>
               ) : (
                 <div className="flex h-full items-center justify-center font-sans text-sm text-muted-foreground">
                   HT
@@ -49,8 +55,8 @@ export default function ProfileSection() {
               </p>
               <p className="font-sans text-[18px] leading-relaxed text-muted-foreground">
                 {isVi
-                  ? "Senior VFX Artist tại TP. Hồ Chí Minh · Unreal Engine, Niagara & Houdini."
-                  : "Senior VFX Artist in Ho Chi Minh City · Unreal Engine, Niagara & Houdini."}
+                  ? "Hiệu ứng chiến đấu thời gian thực, pipeline phá hủy và công cụ Niagara & Houdini."
+                  : "Real-time combat effects, destruction pipelines, and custom Niagara & Houdini tooling."}
               </p>
               <div>
                 <Link
