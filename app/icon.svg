@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0D1015"/>
+  <!-- Hand-drawn brush "H" -->
+  <path d="M12.5 17.5C12.2 26.8 12.8 37.2 12.3 46.5M27.2 17.2C26.9 26.9 27.4 37.1 26.8 46.6M12.6 32.1C17.4 31.5 22.3 31.8 27.1 31.3" stroke="#F0F4F8" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hand-drawn brush "T" -->
+  <path d="M33.8 18.2C39.6 17.6 46.2 18.1 51.8 17.5M42.7 18.1C42.3 27.5 42.9 37.2 42.4 46.4" stroke="#F0F4F8" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cyan VFX 4-point spark accent -->
+  <path d="M53.5 38.5L55.1 43.4L60 45L55.1 46.6L53.5 51.5L51.9 46.6L47 45L51.9 43.4Z" fill="#58CFC8"/>
+</svg>

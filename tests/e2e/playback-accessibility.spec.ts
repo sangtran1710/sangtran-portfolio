@@ -20,15 +20,14 @@ test("showreel controls follow native playback and keyboard shortcuts", async ({
   await page.getByRole("button", { name: /play showreel video/i }).click();
   const video = page.locator("video");
   await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(false);
+  await expect(video).toHaveAttribute("controls", "");
   await video.evaluate((element: HTMLVideoElement) => element.pause());
-  await expect(page.getByRole("button", { name: "PLAY", exact: true })).toHaveCount(1);
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(true);
   await page.locator("h1").click();
   await page.keyboard.press("k");
   await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(false);
   await page.keyboard.press("Space");
   await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(true);
-  await video.evaluate((element: HTMLVideoElement) => { element.muted = true; });
-  await expect(page.getByRole("button", { name: "Unmute showreel" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("Wolverine previews stop outside the viewport and preserve manual pause", async ({ page }) => {

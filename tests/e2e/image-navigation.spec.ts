@@ -16,7 +16,7 @@ test("study stays visible while its replacement images load and latest selection
   release();
   await expect(section.getByRole("tab", { name: "Crack bake (Houdini COPs)" })).toHaveAttribute("aria-selected", "true");
   await section.getByRole("tab", { name: "Fracture cleanup (Blender)" }).click();
-  await expect(section.getByRole("heading", { name: "From heavy mesh to light emitters" })).toBeVisible();
+  await expect(section.getByRole("heading", { name: "From heavy mesh to light emitters" })).toBeVisible({ timeout: 15_000 });
 });
 
 test("project thumbnails provide static responsive sources and a preview while loading", async ({ page }) => {

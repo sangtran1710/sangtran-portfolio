@@ -93,9 +93,10 @@ test.describe("Deep Comprehensive Site Experience Audit", () => {
     await expect(video).toBeVisible();
   });
 
-  test("Notes directory opens articles and math demos remain accessible", async ({ page }) => {
+  test("Notes directory opens articles cleanly", async ({ page }) => {
     await page.goto("/articles", { waitUntil: "networkidle" });
-    await expect(page.locator("article")).toHaveCount(4);
+    await expect(page.locator("article")).toHaveCount(5);
+    await expect(page.locator('article a[href="/blog/waterfall-channel-flow"]')).toBeVisible();
     const stormfront = page.locator('article a[href="/blog/stormfront-volumetric-cloud-lightning"]');
     await expect(stormfront.getByRole("heading", { level: 2 })).toHaveText("Stormfront: Making a Storm Sky Feel Alive");
     await stormfront.click();

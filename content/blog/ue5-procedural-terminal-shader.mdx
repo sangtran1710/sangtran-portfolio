@@ -20,6 +20,8 @@ I liked the rhythm of this [Biohazard VJ loop](https://pin.it/3Uew9ebLj), so I r
 
 The UVs are split into horizontal bands. Each band gets a short random offset, so the glitch arrives in bursts instead of constant noise. Scanlines come from tiled sine waves; a slower pulse drives the emissive glow.
 
+![Quick sketch of horizontal UV glitch slices, scanline ticks, and emissive pulse wave](/assets/blog/sketches/terminal-uv-doodle.jpg)
+
 ![Material instance controls for timing, scanlines, and glow](/assets/blog/ue5-terminal-shader/instance-parameters.webp)
 
 The material instance exposes timing, density, and intensity. `GlitchForce` also lets a gameplay event trigger a burst directly.
