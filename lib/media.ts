@@ -4,7 +4,10 @@ const MATCHED_URL = RAW_MEDIA_BASE_URL.match(/^https?:\/\/[^\s"'<>]+$/i)?.[0]
   ?? "";
 const MEDIA_BASE_URL = MATCHED_URL.replace(/\/+$/, "");
 
-const LOCAL_MEDIA_PATHS = new Set(["/video/previews/wolverine-hero-clean.mp4"]);
+const LOCAL_MEDIA_PATHS = new Set([
+  "/video/previews/wolverine-hero-clean.mp4",
+  "/video/previews/hero-montage.mp4",
+]);
 
 /**
  * Resolves a media path against NEXT_PUBLIC_MEDIA_BASE_URL (e.g. a Cloudflare R2

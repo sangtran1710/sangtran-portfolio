@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Play } from "lucide-react";
@@ -10,10 +10,20 @@ import { mediaUrl, prefersSaveData } from "@/lib/media";
 
 const subscribe = () => () => {};
 
+const HERO_MONTAGE_CUES = [
+  { time: 0, label: "Marvel's Wolverine · Combat & Energy VFX" },
+  { time: 2.5, label: "Marvel's Spider-Man 2 · Destruction & Fire" },
+  { time: 5.3, label: "Fortnite: Remix Finale · Stylized Niagara" },
+  { time: 8.0, label: "New World: Aeternum · Arcane Rift VFX" },
+  { time: 10.7, label: "Until Dawn Remake · Atmosphere & Wetness" },
+  { time: 13.1, label: "Celestial Legion · UE5 Niagara Study" },
+] as const;
+
 export default function HeroSection() {
   const mounted = useSyncExternalStore(subscribe, () => true, () => false);
   const prefersReducedMotion = useReducedMotion();
   const showLoopVideo = mounted && !prefersReducedMotion && !prefersSaveData();
+  const [activeCueIndex, setActiveCueIndex] = useState(0);
 
   return (
     <section className="relative overflow-hidden bg-background pt-24 pb-10 sm:pt-28 sm:pb-14">
@@ -109,7 +119,7 @@ export default function HeroSection() {
           />
           {showLoopVideo && (
             <video
-              src={mediaUrl("/video/previews/wolverine-hero-clean.mp4")}
+              src={mediaUrl("/video/previews/hero-montage.mp4")}
               poster="/images/hero-wolverine-night-assault.webp"
               autoPlay
               muted
@@ -117,6 +127,17 @@ export default function HeroSection() {
               playsInline
               preload="metadata"
               aria-hidden="true"
+              onTimeUpdate={(event) => {
+                const t = event.currentTarget.currentTime;
+                let idx = 0;
+                for (let i = HERO_MONTAGE_CUES.length - 1; i >= 0; i -= 1) {
+                  if (t >= HERO_MONTAGE_CUES[i].time) {
+                    idx = i;
+                    break;
+                  }
+                }
+                setActiveCueIndex((prev) => (prev === idx ? prev : idx));
+              }}
               className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_30%]"
             />
           )}
@@ -127,7 +148,9 @@ export default function HeroSection() {
           <div className="pointer-events-none absolute right-3.5 bottom-3.5 left-3.5 flex items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-black/60 px-2.5 py-1 text-[12px] text-white/90 backdrop-blur-md">
               <span className="h-1.5 w-1.5 rounded-full bg-white/80" />
-              Showreel preview · In-engine VFX
+              {showLoopVideo
+                ? HERO_MONTAGE_CUES[activeCueIndex].label
+                : "Showreel preview · In-engine VFX"}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-black/60 px-2.5 py-1 text-[12px] font-medium text-white backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-black">
               <Play className="h-3 w-3 fill-current" aria-hidden="true" />
