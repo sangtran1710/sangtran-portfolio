@@ -57,7 +57,7 @@ export default function FeaturedCreditsSection() {
               </li>
             </ul>
 
-            <div className="mt-5 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href="https://www.mobygames.com/person/1553845/tran-minh-sang/"
                 target="_blank"
@@ -65,6 +65,14 @@ export default function FeaturedCreditsSection() {
                 className="inline-flex min-h-10 items-center justify-center rounded-lg border border-foreground/[0.1] bg-foreground/[0.04] px-4 py-2 text-[13px] font-medium text-foreground transition-colors hover:border-border-hover hover:bg-foreground/[0.08]"
               >
                 <span>{locale === "vi" ? "Mở hồ sơ trên MobyGames" : "View MobyGames profile"}</span>
+              </a>
+              <a
+                href="https://www.artstation.com/minhsang11"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center justify-center rounded-lg border border-foreground/[0.1] bg-foreground/[0.04] px-4 py-2 text-[13px] font-medium text-foreground transition-colors hover:border-border-hover hover:bg-foreground/[0.08]"
+              >
+                <span>{locale === "vi" ? "Xem portfolio trên ArtStation" : "View ArtStation portfolio"}</span>
               </a>
             </div>
           </div>

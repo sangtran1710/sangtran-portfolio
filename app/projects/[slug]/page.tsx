@@ -12,6 +12,33 @@ interface Props {
   params: { slug: string };
 }
 
+/** Shared external action buttons (MobyGames verification + ArtStation breakdown) in project headers. */
+function ProjectExternalLinks({
+  mobyGamesUrl,
+  artstationUrl,
+}: {
+  mobyGamesUrl?: string;
+  artstationUrl?: string;
+}) {
+  if (!mobyGamesUrl && !artstationUrl) return null;
+  const btnCls =
+    "inline-flex min-h-10 items-center gap-2 rounded-md border border-border bg-section px-4 py-2 font-sans text-[13px] font-medium text-foreground transition-colors hover:border-border-hover hover:text-foreground";
+  return (
+    <div className="mt-5 flex flex-wrap items-center gap-3">
+      {mobyGamesUrl && (
+        <a href={mobyGamesUrl} target="_blank" rel="noopener noreferrer" className={btnCls}>
+          <span>Verified Game Credit on MobyGames</span>
+        </a>
+      )}
+      {artstationUrl && (
+        <a href={artstationUrl} target="_blank" rel="noopener noreferrer" className={btnCls}>
+          <span>View on ArtStation ↗</span>
+        </a>
+      )}
+    </div>
+  );
+}
+
 export async function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
 }
@@ -142,18 +169,10 @@ export default function ProjectDetailPage({ params }: Props) {
             This selection offers a glimpse of that broader contribution.
           </p>
 
-          {project.mobyGamesUrl && (
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <a
-                href={project.mobyGamesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-2 rounded-md border border-border bg-section px-4 py-2 font-sans text-[13px] font-medium text-foreground transition-colors hover:border-border-hover hover:text-foreground"
-              >
-                <span>Verified Game Credit on MobyGames</span>
-              </a>
-            </div>
-          )}
+          <ProjectExternalLinks
+            mobyGamesUrl={project.mobyGamesUrl}
+            artstationUrl={project.artstationUrl}
+          />
         </header>
 
         {heroLoopItem && (
@@ -370,6 +389,16 @@ export default function ProjectDetailPage({ params }: Props) {
                       MobyGames Credit
                     </a>
                   )}
+                  {project.artstationUrl && (
+                    <a
+                      href={project.artstationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[13px] font-medium text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
+                    >
+                      ArtStation
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -453,6 +482,16 @@ export default function ProjectDetailPage({ params }: Props) {
                   Verified on MobyGames
                 </a>
               )}
+              {project.artstationUrl && (
+                <a
+                  href={project.artstationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-sans text-[12.5px] text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
+                >
+                  ArtStation
+                </a>
+              )}
             </div>
           </div>
         </footer>
@@ -509,18 +548,10 @@ export default function ProjectDetailPage({ params }: Props) {
           </p>
         )}
 
-        {project.mobyGamesUrl && (
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <a
-              href={project.mobyGamesUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-2 rounded-md border border-border bg-section px-4 py-2 font-sans text-[13px] font-medium text-foreground transition-colors hover:border-border-hover hover:text-foreground"
-            >
-              <span>Verified Game Credit on MobyGames</span>
-            </a>
-          </div>
-        )}
+        <ProjectExternalLinks
+          mobyGamesUrl={project.mobyGamesUrl}
+          artstationUrl={project.artstationUrl}
+        />
       </header>
 
       {project.evidenceBreakdown && project.evidenceBreakdown.length > 0 && (
@@ -827,6 +858,16 @@ export default function ProjectDetailPage({ params }: Props) {
                 className="inline-flex items-center gap-1 font-sans text-[12.5px] text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
               >
                 MobyGames Credit
+              </a>
+            )}
+            {project.artstationUrl && (
+              <a
+                href={project.artstationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-sans text-[12.5px] text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
+              >
+                ArtStation
               </a>
             )}
             {project.steamUrl && (

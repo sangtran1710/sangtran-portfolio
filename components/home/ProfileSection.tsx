@@ -79,7 +79,7 @@ export default function ProfileSection() {
                   <span className="tabular-nums text-muted-foreground">FX Artist · 2023</span>
                 </li>
               </ul>
-              <div className="mt-3.5">
+              <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2">
                 <a
                   href="https://www.mobygames.com/person/1553845/tran-minh-sang/"
                   target="_blank"
@@ -87,6 +87,14 @@ export default function ProfileSection() {
                   className="font-sans text-[12.5px] text-muted-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/60"
                 >
                   MobyGames profile (ID 1553845) ↗
+                </a>
+                <a
+                  href={SOCIALS.artstation}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-sans text-[12.5px] text-muted-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/60"
+                >
+                  ArtStation (minhsang11) ↗
                 </a>
               </div>
             </div>

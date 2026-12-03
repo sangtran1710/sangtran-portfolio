@@ -32,6 +32,7 @@ export interface Project {
   }[];
   steamUrl?: string;
   mobyGamesUrl?: string;
+  artstationUrl?: string;
   isFeatured?: boolean;
   /** Short punchy 1-line discipline highlight for visual card e.g. "Gameplay VFX · Houdini · Proprietary Engine" */
   cardHighlight?: string;
@@ -373,6 +374,7 @@ export const PROJECTS: Project[] = [
     ],
     isFeatured: true,
     mobyGamesUrl: "https://www.mobygames.com/person/1553845/tran-minh-sang/",
+    artstationUrl: "https://www.artstation.com/artwork/V8BGKn",
   },
   {
     slug: "spider-man-2",
@@ -451,6 +453,7 @@ export const PROJECTS: Project[] = [
     ],
     isFeatured: true,
     mobyGamesUrl: "https://www.mobygames.com/person/1553845/tran-minh-sang/",
+    artstationUrl: "https://www.artstation.com/artwork/WBkBQv",
   },
   {
     slug: "fortnite-remix",

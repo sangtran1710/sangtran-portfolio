@@ -74,6 +74,17 @@ export function ContactTerminal({ children }: { children: React.ReactNode }) {
               </a>
             </div>
             <div className="flex items-start group">
+              <span className="text-[#a6e22e]">artstation</span>: 
+              <a
+                href={SOCIALS.artstation}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-2 px-1 text-[#e6db74] hover:bg-white/10 rounded outline-none focus:outline-none focus-visible:ring-0 transition-colors flex items-center gap-2"
+              >
+                &quot;artstation.com/minhsang11&quot;
+              </a>
+            </div>
+            <div className="flex items-start group">
               <span className="text-[#a6e22e]">resume</span>: 
               <a
                 href={SOCIALS.resume}
